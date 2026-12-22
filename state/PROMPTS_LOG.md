@@ -100,3 +100,10 @@
 
 ## [50] breidt geheugen uit gebruik eventueel mijn pc of externe mogelijkheden tools, meer geheugen meer context is belangrijk ga daarna verdert met protocol en waar we waren
 
+
+## [51] go  (F2-uitvoering)
+- Instructie: ga door met protocol → batch F2: per-TF indicator-pools + cel-dekking (alle 4 TF's).
+- Uitgevoerd: 47CWouz\f2_pools.py — 13 kaarten met rollen (leading=trigger · lagging=EMA200-filter · regime=vol-kwartiel), PIT-gewichten + gating-keuze alleen uit train, geen rescale.
+- Resultaat: POORT GEHAAL — promotion-rijpe cellen op 1h (meanrev_S 0,548 n=4435 lo=0,536) + 15m (meanrev_S 0,530 n=16749 lo=0,524), beide 25/26-stabiel; 1d gated H5 0,594 vs nullijn 0,541 (+5,3pp) maar vs eigen ongeate variant +1,8pp binnen ruis en dekking halveert; 4h eerlijk negatief (pool geen edge → F3 bewijs).
+- Lessen: (1) intraday-edges leven in lage-vol-half, daily-edges in hoge-vol-half; (2) 4h vereist regime-conditionering; (3) promo-cellen shadow-first via F10, geen directe live-promotie.
+- Bewijs: F2_pool_results.json · FENIX §5 + §8 (Xi3.7) · DRAAD-ledger · externe sync OK.
