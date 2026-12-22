@@ -1,0 +1,154 @@
+# FENIX Xi3 — LEVEND DOCUMENT & WORKFLOW · B·ORCA
+> **Nieuwe chat? Lees dit EERSTE, dan MASTER_STATE.md, dan ROADMAP.**
+> Dit document is levend: elke afgeronde batch, deploy of build-aanpassing wordt hier bijgewerkt (§8 changelog).
+> Laatste update: 2026-12-22 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.106** (geverifieerd via /api/health)
+
+---
+
+## §0 · Waarom FENIX + naamgevingsregels
+- **FENIX** = de naam per cyclus na elke schone doorstart: oude state opgeruimd, nieuwe cyclus start.
+  - **Xi1** = v0.98/v0.99-deploys (regime-stack + P0-opruiming + qa_state-sync)
+  - **Xi2** = v0.100→v0.104 (D1-quota-resilience, NO_RB-lus-bewaking, wrangler-timeout)
+  - **Xi3** = deze cyclus: schone doorstart 2026-12-22 + executie-serie **F1–F10** (Xi3.5; oude B1–10/FB1–10/ACC1–10 gemapt in `DRAAD.md`)
+- **Elke nieuwe deploy heet FENIX XiN** (Xi3.1, Xi3.2, …) — geen losse versienummers meer in communicatie.
+  Intern blijft het worker-versienummer (v0.105 e.d.) bestaan; FENIX is de cycli-naam.
+- Canonical URL: https://icy-queen-a1d7.borca.workers.dev/ — **nooit** een version-URL bookmarken.
+
+## §1 · Context-overdracht protocol (chain of thought blijft leven)
+Elke chat heeft een eindig contextvenster. Daarom leeft alle state op disk, niet in chat:
+1. **Start van nieuwe chat:** lees in deze orde: `FENIX_XI3.md` (dit) → `DRAAD.md` (draad + batch-leger) → `MASTER_STATE.md` → `ROADMAP_2026-12-21.md` → `_qa_findings.md`. Versmolten context / "draad kwijt": draai `python 47CWouz\lees_draad.py` (print DRAAD + §5 + state + laatste 20 user-prompts; `--log` schrijft PROMPTS_LOG.md).
+2. **Einde van elke batch/stap:** (a) §8 changelog bijwerken, (b) MASTER_STATE §2/§3 syncen (`python qa_state.py --sync`),
+   (c) kort verslag in chat: wat gedaan / wat levert het op / logisch vervolg / verhouding t.o.v. project / wat kan beter,
+   (d) **DRAAD.md-leger bijwerken** (F-regel: status + meting t.o.v. nullijn) — geen uitzonderingen.
+3. **Besluiten van de user** komen DIRECT in §9 (beslist/wacht) — niet in chat-latency.
+4. **Geheugen:** oudste project-geheugen weg als het vol raakt; FENIX-document is de waarheid, niet het geheugen.
+5. **Handoff-prompt voor nieuwe chat:** "Lees FENIX_XI3.md + DRAAD.md. Batch F[N] uitvoeren. Begin met §5 van dit document + de DRAAD-leger."
+
+## §2 · Live-status (checked 2026-12-22 00:30 UTC via /api/health)
+- **Live: FENIX XI3 · v0.105** (Version ID 900d2566) · basis = de gebruiker-benoemde v0.104, hernoemd naar FENIX XI3-branding.
+  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.105" · marker ORCA-FLWEG-V105 · health v=0.105, d1q:false (quota nu ruim).
+- D1-bronnen: funding/klines/oi/depth alle ok (21-12). Let op: `cron-daily fail` in ingest-tail (bestaand issue, geen deploy-regressie).
+- Rollback-keten op disk: `_v0102/_v0103/_v0104/_v0105_worker.js` in 47CWouz (oudere in `_archive/fenix_20261222/`).
+  Rollback naar v0.104: `python _deploy.py --rollback`.
+- Deploy: **alleen `47CWouz\_deploy.py`** is canoniek (`python _deploy.py 0.105` of `--rollback`).
+  Oude `_deploy_vNNN.py` scripts = gearchiveerd 2026-12-22, niet meer gebruiken.
+- Bewaking per deploy: node --check · 1 blob · marker+WVER · md5-roundtrip · live health+badge ·
+  automatische `qa_state.py --sync` · auto-rollback bij falen · NO_RB-lus-bewaking.
+- Data-pijplijn: Bybit primair + OKX rubik + Hyperliquid → extern ingest-script → POST /api/ingest (Bearer) → D1 → hoofd-worker.
+  Binance geeft 403 op alle CF-Worker-egress — **nooit** meer als directe bron.
+
+## §3 · Overdracht uit verleden (wisueel, detail in gearchiveerde rapporten)
+**Waar we staan (accuratie, nulmeting 2026-12-21 bevroren protocol):**
+- 1d/4h: reële maar dunne edge — pullback-familie 65–70% OOS, funding-contrarian 53%, rsi2_trend 1d 77% (klein n).
+- 1h/15m: met huidige feature-set **geen aangetoonde intraday-edge** (beste lo 0,49–0,52 = ruis-nabij). Grootste gat.
+- Regime-combo-mining: 44 4h-kampioenen BH-OOS-overleefd; strongest `wr_ext+above200` 79,7% (n=59, lo=0,698) regime 0;
+  `r20_mom+atrp_high_rev` 65,4% regime 3; `macd_sign+fundz_rev+fundz_acc` 66,1% regime 2.
+- Golden formules (102): obv_divergence 64–72%, three_dn_buy 60–63% (cov 11%), adx_strong_trend 58% (cov 39%).
+- Walk-forward top-10 features: geen significante edge boven baseline; tcvd20 sterkste IC 0,138; p≥.60-subset 0,661 (n=62).
+- Regime-stack live: 4 regimes (r0..r3), D1-blob 24u ververst, quota-resilient (KV-cache + last-good stale-vlag).
+**Gouden regels (onveranderd):** PIT · causale features · chronologische splits+purge · OOS-poort · BH-FDR ·
+shadow-only promotie · nulmeting-harness = enige eerlijke vergelijking · acc-delta ≥1% per batch of eerlijk negatief.
+**Machine:** RTX 2000 Ada 8GB · ~56GB RAM · build/deploy 47CWouz · llama-server Qwen4-35B-A3B (losse draad, batch-only modellen).
+
+## §4 · Data-pool inventory + gaten
+**Hebben we (D1, vers 2026-12):** klines (15m/1h/4h/1d, 2547+ dagen) · funding (2019→) · OI (Bybit, naad 2026-11 documenteren) ·
+taker buy/sell ratio (spot+fut backfill) · depth · venue_daily · regime-blob · signal_cards.
+**Gaten die we wél dicht kunnen (gratis, bevestigd in research 22-12):**
+| Bron | Wat | Hoe | Kosten |
+|---|---|---|---|
+| Deribit | DVOL (implied vol index) + strike-OI/gamma | REST api.deribit.com, geen key | gratis |
+| CME/CFTC | COT large-trader positioning (weekly) | CFTC public xlsx, wekelijks pullen | gratis |
+| Bybit/OKX | account-ratio long/short + taker-flow snapshots | bestaande exchange-keys, eigen cron | gratis |
+| alternative.me | Fear & Greed index daily | REST, geen key | gratis |
+| Coinglass | liquidaties + funding-arb + options | API | **BETAALD ($29+/m) — user-besluit** |
+**Eerlijk:** liquidatie-data op granulaire TF is nergens gratis volledig; alternatief = afgeleide liquidatie-proxy uit OI+drying (reeds deels in features).
+
+## §5 · EXECUTIE-SERIE F1–F10 (Xi3.5) — ruggraat + D/P-sporen
+> **Hernoemd 22-12 (Xi3.5)** na keuze user voor optie 2: de executie-nummers zijn nu **F1–F10**.
+> ACC1–10 (Xi3.4) is 1-op-1 gevouwen: F1↔ACC1 … F7↔ACC7 · F8 = ACC8 + D-track (D1–D3) ·
+> **F9 = NIEUW** (fluisterlaag-koppeling: indicatoren uit grafiek → zinnen, hitrate per signaal) ·
+> F10 = ACC9+ACC10. Eén waarheidsbron voor de mapping = `DRAAD.md`-leger (+ "serie-geschiedenis":
+> B1–10 → FB1–10 → ACC1–10 → F1–F10). Geschiedenis uit `_archive/fenix_20261222/BATCHES_10.md` (v2).
+
+### Bevroren nulijn (2026-12-21 · enige comparator = `47CWouz\nulmeting_harness.py`)
+- Production-ensemble: H5 54,1% · H10 **56,4%** (OOS vanaf 2024-10-13). **Bewezen defect:**
+  obv_divergence 41% + e200_retest 42% ingestort maar wegen nog op verouderde hist.
+- Beste cellen per TF (OOS, laatste 30%): 1d rsi2_trend H3 **77,1%** (n=35) · pullback H10 65,4%
+  (n=107) | 4h pullback H30 **70,3%** (n=91) · fundz H30 53,3% (n=1664) | 1h bb_rev H6 54,1%
+  (lo<0,50 → NIET promotion-rijp) | 15m rsi2_trend H16 53,6% (lo 0,520).
+- Regime-ensembles die de poort halen (lo≥0,52 · acc≥0,55 · n≥30): **1d-H3-r1 66,1%** (lo 0,555,
+  n=59) · **4h-H12-r0 56,2%** (lo 0,526, n=514) · **15m-H16-r3 55,0%** (lo 0,541, n=7446).
+- Eerlijke kern: 1d/4h = reële dunne edge · 1h/15m = munt-ripple met huidige feature-set (grootste gat).
+
+### Acceptatie-poort per batch (golden: geen "geslaagd" zonder nullijn-delta)
+**≥ +1,5pp** directionele acc op ≥1 TF-ensemble t.o.v. bevroren nulijn (OOS laatste 30%, purged CV,
+BH-FDR q=0,10, long+short) **ÓF** ≥1 nieuwe promotion-rijpe cel (lo>0,50 · n≥30 · 25/26-stabiel).
+Geen regressie op andere TF's. Anders: eerlijk negatief rapport + les. Interpretatie keur (22-12):
+per batch op ≥1 TF óf ofwel TF-ensemble +1,5pp óf promotion-rijpe cel erbij; cumulatief doeleind
+(F10) ≥ +1,5pp per TF waar edge bestaat — geforceerde cijfers boven het protocol = selection-bias.
+
+### De 10 batches (F1–F10 · doel · TF · mechanisme · oude namen)
+| F | Batch | TF | Ensemble/mecanisme | oud (B/ACC) | status |
+|---|---|---|---|---|---|
+| F1 | Nullijn-verificatie + dode kaarten eruit + gewichten herkalibreren op train-split (val uit bij train-lo<0,50/n<30) + snapshot | 1d+4h | production-ensemble H5/H10 | B1/ACC1 | **LÖPT** |
+| F2 | Per-TF indicator-pools codificeren + cel-dekking/coverage uitbreiden (leading=trigger · lagging=filter · regime=gating; geen rescale) | alle 4 | per-TF pool-validatie | B2/ACC2 | open |
+| F3 | Regime-shift: regime-voorwaardelijke gewichten (HMM4 × vol-kwartiel, purged CV) ⭐ sterkste bestaande hefbom | alle 4 | regime-ensembles | B3/ACC3 | open — combo-mining bewijst: 79,7% in één cel |
+| F4 | Daily-context filter intraday (EMA200+HMM4+vol; intraday-pools ALLEEN binnen filter) | 1h/15m | daily-filtered ensemble | B4/ACC4 | open — hypothese, geen winst |
+| F5 | Order-flow-laag: taker-imbalance + CVD-divergentie (data NU beschikbaar: spot 3413d/fut 2547d) + tcvd20-confidence-filter als signaalregel (§9) | 1h/15m/4h | tcvd20-ensemble | B5/ACC5 | open — data-voorwaarde vervuld |
+| F6 | Funding-dynamiek: momentum + event-triggers (naast z-score-contrarian) | 1d/4h | funding-familie | B6/ACC6 | open |
+| F7 | **Afwegingkader:** gekaleibreerd stacking per TF (log-odds + logistisch P(up), Brier; vervangt magic-number-stemming) + online weging-leren op prestatie-historie | alle 4 | stacking | B7/ACC7 | open |
+| F8 | Event-laag + bron-uitbreiding: DVOL/gamma (D1) + COT (D2) + F&G (D3) + liquidatie-proxy + short/long-clusters + golden-formules-ensemble (§9) | alle 4 | evidence-cluster → regime-laag | B8/ACC8+D1–3 | open — D1 gestart |
+| F9 | **Fluisterlaag-koppeling:** indicatoren uit de grafiek → fluisterzinnen; hitrate+n per signaal vervlochten in de zin; red-team op claims (v0.39-red-team hergebruikt) | backend/UI | zin-laag | nieuw | open |
+| F10 | Live kalibratielus (verdict→uitkomst-ledger, week-Brier/acc, degradeer-modus, kill-switch) + n_eff/triple-barrier (TP 1×ATR14, SL 1,5×ATR14) + shadow-scoring 44 4h-kampioenen + eind-integratie F1–F9 | alle 4 | live ensemble | B9+B10/ACC9+10 | open — cumulatieve sprong-documentatie |
+
+### D-track — datbronnen (groen licht 22-12: "a en b"; draaien als background-jobs)
+- **D1 Deribit** (DVOL + put/call-OI + gamma-walls) → voedt F8 · **NU gestart**.
+- **D2 CFTC COT** (wekelijks large-trader positioning) + Bybit/OKX account-ratio snapshots.
+- **D3 Fear & Greed** (alternative.me, daily) + feature `fng_z` (20d z-score).
+- Coinglass ($29/m liquidaties): **NOOIT-tot-verder** (§9-besluit) — liquidatie-proxy (OI+drying) zit al in features.
+
+### P-track — platform
+- P0 foundation ✅ (Xi3.0) · P1 bewaking ✅ (Xi3.2/v0.106 + qa_nightly LIVE Xi3.3, 04:30 UTC).
+- **P2 frontend-eenwording** (1 thema, mobile-first, Lighthouse ≥90, 0 pageerrors) — na F3 of op verzoek.
+- **P3 growth-engine** (SEO/OG/RSS/analytics-baseline/subscriber-hook) — na P2. Eerlijk kader:
+  20k bezoekers + ~500–1.000 abonnees in 3m = haalbaar met content-machine; 20k betalenden = niet
+  realiseerbaar zonder ad-budget (benchmarks: visitor→free 5–10%, free→paid mediaan 8%).
+
+## §6 · Workflow per batch (vaste standaard)
+1. **Start:** lees §5-acceptatie + MASTER_STATE + laatste changelog.
+2. **Werk:** klein, testbaar, geen big-bang. Rekenwerk = background-job.
+3. **QA-poort:** nulmeting-harness (acc) of qa_sim1.py (UI) — geen "geslaagd" zonder evidence.
+4. **Deploy (indien nodig):** `_deploy.py 0.1XX` → FENIX Xi3.N in changelog.
+5. **Afsluiting:** §8 changelog + MASTER_STATE-sync + kort verslag (wat/levert op/vervolg/verhouding/kan beter).
+6. **Context-venster vol?** → handoff-prompt uit §1.5, state staat op disk.
+
+## §7 · Pijpleiding-bewaking (wat bewaakt wat)
+| Laag | Instrument | Frequentie |
+|---|---|---|
+| Live health | /api/health + badge | elke deploy + dagklik |
+| State-drift | qa_state.py --sync | na elke deploy (automatisch) |
+| UI-kwaliteit | qa_sim1.py (playwright) | nachtelijk (FB2) + voor UI-deploys |
+| Data-versheid | meta_fresh per bron + stale-vlag | elke ingest + health |
+| D1-quota | d1q-vlag + KV-cache + last-good | continu (v0.104) |
+| Acc-eerlijkheid | nulmeting_harness.py + BH-FDR | elke acc-bewering |
+
+## §8 · CHANGELOG (elke deploy/build/aanpassing — NOOIT overslaan)
+| Datum | FENIX | Wat | Bewijs |
+|---|---|---|---|
+| 2026-12-22 | Xi3.5 | **§5 → F1–F10 (optie 2-keuze user) + draad-logprotocol:** executie-nummers nu F1–F10 (ACC1–10+D-track 1-op-1 gevouwen; F9 = nieuw: fluisterlaag-koppeling grafiek→zinnen). Nieuw: `DRAAD.md` (SFtRHL4) + `lees_draad.py` + PROMPTS_LOG.md (`--log`); startorde + batch-afsluit-plicht verruimd met DRAAD-leger. User-instruction: "vanaf nu alleen alles maken van deze build totdat het af is" = autonome F1–F10-uitvoering, verslag per batch | DRAAD.md + lees_draad.py op disk · §5 v3 |
+| 2026-12-22 | Xi3.4 | **§5-herschrijving: de 10 accurate-batches hersteld** (FB-ACC1–10 uit BATCHES_10.md v2 + D-track Deribit/COT/F&G + P-track). Poort: ≥+1,5pp per batch op ≥1 TF t.o.v. bevroren nulijn (H10 56,4%) of promotion-rijpe cel. §9-besluiten verwerkt (D-track ja · Coinglass nee · golden=formules→ACC8 · tcvd20→ACC5). D1 Deribit gestart | §5 v2 op disk · nulijn-cijfers uit NULMETING_2026-12-21 + REGIME_SCAN_SAMENVATTING |
+| 2026-12-22 | Xi3.3 | **qa_nightly LIVE op GitHub (FENIX-repo):** `qa_nightly.yml` geüpload naar `orrregiorijnmond-creator/FENIX` (.github/workflows/), eerste run handmatig gedispatcht → **GREEN: v0.106, geen stale bronnen, branding+versie synchroon**. Volgende nachten 04:30 UTC automatisch; bij rood → auto-issue in FENIX-repo. Token-bron: Windows Credential Manager (git:https://github.com) — uploads/verificaties vanaf nu autonoom via API, geen handmatige plak-stappen meer | Run success 2026-12-22 01:41 UTC · log "GREEN: v0.106" · workflow-state active |
+| 2026-12-22 | Xi3.2 | **FB2 pijpleiding-bewaking (v0.106):** health-JSON + `stale`/`alerts` server-side (>26u/D1-bron), DATA-chip rood met exacte bronnen, `qa_nightly.yml` gestaged (04:30 UTC). Diagnose: cron-daily-fails = Bybit 403/OKX 429 via CF-egress (intermittent), GHA-pad gezond | Version 1f364cdc · health v0.106 stale=[] · QA-GATE PASS |
+| 2026-12-22 | Xi3.1 | **FENIX XI3-deploy (v0.105):** basis v0.104 hernoemd naar FENIX-branding (titel/masthead/marker/WVER), qa_state.py branding-proof gemaakt, statische title-fix. 2 auto-rollbacks tijdens fixronde = bewaking werkt. QA-GATE PASS (browser 0 errs, indicators 35/35) | Version 900d2566 · health v0.105 · qa_state CLEAN |
+| 2026-12-22 | Xi3.0 | FENIX-foundation: dit document + opruiming (23+14 items → _archive/fenix_20261222, MANIFEST) + geheugen-rotatie | root schoon, tokens intact, health v0.104 ok |
+| 2026-12-21 | Xi2.6 | v0.104: D1-quota-resilience (KV-caches, quota-detectie, last-good stale-vlag) + _deploy.py NO_RB + wrangler-timeout | health d1q:true |
+| 2026-12-21 | Xi1 | v0.99: P0-opruiming, eerlijke versie-markers, automatische qa_state-sync (rollback → v0.98) | Version a9ea6b7c |
+
+## §9 · USER-BESLUTTEN (wachtrij)
+- [x] **Beslist (22-12):** **Optie 2 → F1–F10** is de eenige executie-nummering (B/FB/ACC gevouwen; mapping-allene in `DRAAD.md`). Log-protocol geaccepteerd: **alle 3** onderdelen (DRAAD.md + lees_draad.py + sessieregel). Instructie: "vanaf nu alleen alles maken van deze build totdat het af is helemaal" = autonome uitvoering F1→F10 zonder tussenvragen, behalve user-besluiten die hier al openstáán.
+- [x] **Beslist (22-12, "a en b"):** D-track DERIBIT/COT/F&G = **JA** (gratis, D1 nu gestart) · Coinglass = **nee, uitgesteld** (proxy in features; herzien als ACC8 het echt vraagt) · golden-formules = **(a) ensemble** (opgenomen in ACC8) · confidence-filter tcvd20 = **(a) signaalregel** (opgenomen in ACC5).
+- [x] **Beslist (22-12):** §5-herschrijving naar geïntegreerde 10 (FB-ACC1–10 + D/P-track) met poort ≥+1,5pp per batch — "waar zijn de 10 batches"-klacht opgelost.
+- [x] **Beslist (22-12):** qa_nightly LIVE op FENIX-repo (Xi3.3) + autonome GitHub-API-overname.
+- [x] **Beslist (22-12):** FENIX XI3 (v0.105) behouden — "behouden en door". Volgende stap was FB2-bewaking →_done (Xi3.2/3.3).
+- [x] **Beslist (21-12):** v0.99/v0.104 behouden.
+- [ ] **Wacht:** shadow-promotie 44 4h-kampioenen — zit nu in ACC10 (na 2 weken shadow-data).
