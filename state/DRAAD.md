@@ -14,7 +14,7 @@ Directionele accuratie per TF (1d/4h/1h/15m, long+short), bias-vrij: PIT, purged
 ## Actieve serie: F1–F10 (optie 2, beslist 2026-12-22) — batch-leger
 | F | Inhoud | oud-B | oud-ACC | TF | Status | Meting t.o.v. nullijn |
 |---|---|---|---|---|---|---|
-| F1 | Nullijn-verificatie + dode kaarten eruit + train-split-herkalibratie + snapshot | B1 | ACC1 (herdoen) | 1d+4h | **LÖPT** | — |
+| F1 | Nullijn-verificatie + dode kaarten eruit + train-split-herkalibratie + snapshot | B1 | ACC1 (herdoen) | 1d+4h | **DONE 22-12** | eerlijk negatief t.o.v. poort: harness identiek gereproduceerd; basis-replica exact 0,541/0,564; dode-kaarten-uit +0,4/+0,5pp (ruis); rekalibratie leaving 2/8 kaarten, geen winst → F1_rekalibratie_results.json |
 | F2 | Per-TF indicator-pools + cel-dekking/coverage uitbreiden (leading=trigger · lagging=filter · regime=gating) | B2 | ACC2 | alle 4 | open | — |
 | F3 | Regime-shift: regime-voorwaardelijke gewichten (HMM4 × vol-kwartiel, purged CV) ⭐ | B3 | ACC3 | alle 4 | open | — |
 | F4 | Daily-context filter voor intraday (EMA200+HMM4+vol) | B4 | ACC4 | 1h/15m | open | — |
@@ -43,4 +43,6 @@ v0.106 / Xi3.3 (qa_nightly GREEN 2026-12-22 04:30 UTC-schema). Canonical: https:
 - Deploy: ALLEEN via `47CWouz\_deploy.py` (md5-roundtrip + auto-rollback)
 
 ## Volgende actie
-**F1:** (1) harness herhalen → nullijn-reproduceerbaarheid verifiëren; (2) dode kaarten (obv_divergence, e200_retest) uit ensemble + gewichten herkalibreren op train-split (val uit bij train-lo<0,50/n<30); (3) OOS-delta meten t.o.v. H10 56,4%; (4) resultaat in deze leger + FENIX §8. Eerlijke voorverwachting uit eerdere B1-poging: rekalibratie alleen ≈ +0,2pp (binnen ruis) — de winst zit in de kaart-set (F2/F3/F5); F1 levert dan een schone, geverifieerde basis + eventueel promotion-rijpe cel.
+**F2** (na F1-done 22-12): per-TF indicator-pools codificeren + cel-dekking/coverage uitbreiden (leading=trigger · lagging=filter · regime=gating; geen rescale). F1-levering: schone geverifieerde basis + vastgesteld dat de card-set zelf zwak in-sample is (val-regel leaving 2/8) — de winst zit in nieuwe/verbredeerde kaarten (F2) en regime-gating (F3), zoals voorverwacht. Bijzondere notities uit F1: three_dn_buy OOS 0,667 (n=99, lo 0,585) maar train 0,543 (lo 0,483) → kandidaat voor F2-pool met regime-gating; near_250l_buy n=4 train = nutteloos als losse kaart.
+
+**Geheugen (22-12):** `47CWouz\geheugen_sync.py` = off-machine backup van 11 state-dragers naar FENIX-repo (draaien na elke batch; alleen gewijzigde bestanden). Context-venster blijft Studio-instelling: 32768 → veilig 131072 (RAM-vrijheid checken vóór verhoging: llama-server ~17,5GB, ~7GB vrij).
