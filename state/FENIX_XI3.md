@@ -1,7 +1,7 @@
 # FENIX Xi3 — LEVEND DOCUMENT & WORKFLOW · B·ORCA
 > **Nieuwe chat? Lees dit EERSTE, dan MASTER_STATE.md, dan ROADMAP.**
 > Dit document is levend: elke afgeronde batch, deploy of build-aanpassing wordt hier bijgewerkt (§8 changelog).
-> Laatste update: 2026-12-22 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.106** (geverifieerd via /api/health)
+> Laatste update: 2026-12-22 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.107** (geverifieerd via /api/health, 22-12: QA-gate PASS + visuele check SHADOW-paneel)
 
 ---
 
@@ -155,3 +155,5 @@ per batch op ≥1 TF óf ofwel TF-ensemble +1,5pp óf promotion-rijpe cel erbij;
 - [x] **Beslist (22-12):** FENIX XI3 (v0.105) behouden — "behouden en door". Volgende stap was FB2-bewaking →_done (Xi3.2/3.3).
 - [x] **Beslist (21-12):** v0.99/v0.104 behouden.
 - [ ] **Wacht:** shadow-promotie 44 4h-kampioenen — zit nu in ACC10 (na 2 weken shadow-data).
+
+- **22-12 · v0.107 (F9 SHADOW-scorebord)**: fluisterlaag-krijg chip `SHADOW` (in flhead, want #flstrip is hidden sinds v0.71-slim) + paneel met 39 shadow-cellen (F2–F8) per TF: hitrate, Wilson-90%-ondergrens, n, horizon, status (promo-rijp/monitor/uitsluiten). Additief eigen IIFE, geen closure-ingreep. Lessons: (a) `<title>`+h-sub hardcoderen op elke versie-bump (qa_state checkt raw HTML); (b) geen dubbele JSON-wrapper bij inline data; (c) visuele check vóór 'af' — chip was onzichtbaar door verborgen strip. Version ID c59b038f-e324-4ea3-ba1d-12d1467c4027. 2 eerdere runtimes: auto-rollback hield live veilig (qa_state-drift door cache/hardcode).
