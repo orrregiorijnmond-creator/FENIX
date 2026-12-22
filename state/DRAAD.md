@@ -15,8 +15,8 @@ Directionele accuratie per TF (1d/4h/1h/15m, long+short), bias-vrij: PIT, purged
 | F | Inhoud | oud-B | oud-ACC | TF | Status | Meting t.o.v. nullijn |
 |---|---|---|---|---|---|---|
 | F1 | Nullijn-verificatie + dode kaarten eruit + train-split-herkalibratie + snapshot | B1 | ACC1 (herdoen) | 1d+4h | **DONE 22-12** | eerlijk negatief t.o.v. poort: harness identiek gereproduceerd; basis-replica exact 0,541/0,564; dode-kaarten-uit +0,4/+0,5pp (ruis); rekalibratie leaving 2/8 kaarten, geen winst → F1_rekalibratie_results.json |
-| F2 | Per-TF indicator-pools + cel-dekking/coverage uitbreiden (leading=trigger · lagging=filter · regime=gating) | B2 | ACC2 | alle 4 | open | — |
-| F3 | Regime-shift: regime-voorwaardelijke gewichten (HMM4 × vol-kwartiel, purged CV) ⭐ | B3 | ACC3 | alle 4 | open | — |
+| F2 | Per-TF indicator-pools + cel-dekking/coverage uitbreiden (leading=trigger · lagging=filter · regime=gating) | B2 | ACC2 | alle 4 | **DONE 22-12** | POORT GEHAAL: promotion-rijpe cellen 1h (meanrev_S 0,548 n=4435 lo=0,536) + 15m (meanrev_S 0,530 n=16749 lo=0,524), beide 25/26-stabiel; 1d gated H5 0,594 vs nullijn 0,541 maar vs eigen ongeate +1,8pp = ruis; 4h eerlijk negatief (F3-materiaal); inzicht: intraday-edge in lage-vol-half, daily in hoge-vol-half → F2_pool_results.json |
+| F3 | Regime-shift: regime-voorwaardelijke gewichten (HMM4 × vol-kwartiel, purged CV) ⭐ | B3 | ACC3 | alle 4 | open — **F2 bewijst de behoefte: 4h-pool heeft geen edge zonder regime-conditionering** | — |
 | F4 | Daily-context filter voor intraday (EMA200+HMM4+vol) | B4 | ACC4 | 1h/15m | open | — |
 | F5 | Order-flow-laag: taker-imbalance + CVD-divergentie + tcvd20-confidence-filter | B5 | ACC5 | 1h/15m/4h | open | — |
 | F6 | Funding-dynamiek: momentum + event-triggers (naast z-score-contrarian) | B6 | ACC6 | 1d/4h | open | — |
