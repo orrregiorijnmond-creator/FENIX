@@ -34,6 +34,8 @@
    - Extra poorten: geen +5pp lift (R5). Bestanden: MINE10_FINAL.md · MINE10_DIGEST.txt · MINE10_CHAMPS.json (top 60) · R1..R10*.json · _mine10_full.log.
 4. **Stijl-eenwording UI** (G1, v0.84): fonts 25→7 maten, radii→3+pil, stray hex→tokens; rest semantisch/bewust.
 
+5. **G1 divergentie-engine** (23-12-2026 · GMATRIX_WORKFLOW.md · g1_divergence.py): 588 cellen (7 indicators × 4 signaaltypes × 3 vol-gates × 4 TF's × H's) → 114 BH → 96 promo-rijp → **63 geverifieerd na lookahead-poort** (15m:43 · 1h:14 · 4h:6 · 1d:0). Top: 4h H30 RSI hid_bull highvol acc 78,4% (lag 84,3%, n=51, lo 0,677) · 4h H30 CMF reg_bull highvol 79,1% (n=43) · 4h H30 hist hid_bull 71,3% (n=115). 33/96 vielen af op 1-bar-lag-Δ≤-2pp. 1d = 0 promo-rijp (familie is intraday/swing). Bestanden: 47CWouz\G1_{results,candidates,candidates_verified}.json · G1_SUMMARY_2026-12-23.md. Promotie naar shadow-leder wacht op user-go.
+
 ### Bezig / open
 - **Validatie-poort (run 2026-12-21 12:09, validate_mine10.py):** poort v2 = sig-n≥25 & beide OOS-helften (n≥8) acc≥60%. **57/57 PASS** (3 uur_dag-champs overgeslagen: geen regime-mask). Output: VALIDATE_RESULTS.md.
   - Eerlijke beperkingen: OOS-dekt per TF maar ~1 kalenderjaar (2026) → half-split = 2 halfjaren, geen multi-jaars-stabiliteit; MINE10_CHAMPS.json bevat alleen 15m/1h (4h/1d-kampioenen niet geverifieerd); 15m hoog_vol heeft geen cross-regime-dekking (regime-specifiek by construction).
