@@ -27,3 +27,14 @@
 
 ## Pre-gedoteerde success-criteria G1 (vastgelegd VÓÓR de meting)
 - GESLAAGD: >=3 promo-rijpe cellen over >=2 TF's.  DEELS: 1-2 -> shadow-candidates.  NEGATIEF: 0 -> eerlijk rapport + les.
+
+
+## G2-uitslag (23-12-2026)
+63 cellen → 14 clusters (15m:6, 1h:3, 4h:5), alle 14 promo-rijp. 42 gate-survivors op taker/dvol/fng/funding-z. Les: 4h RSI+MACD-hist hidden-bull waren 1 edge (cluster k=2). Volgende: G3 = deribit/CVD-backfill + walk-forward op de 14 clusters.
+
+## G4/G5-uitslag (23-12-2026)
+- G4 walk-forward op 14 clusters: 8 STANDHOUDT, 6 MORSTIG (regime-instabiliteit; zie G4_SUMMARY_2026-12-23.md).
+- G5 kosten-na-executie op 10 cellen: 1/10 winnaar na kosten — 15m reg_bear k16 + taker_lo (netto +22,0 bps taker, acc 75,0% n=168, breakeven 55,7%, stress +16,0). Ongegate clusters (acc 52-55%) netto -2,3 tot -19,8 bps → richting-signaal, geen business.
+- Shadow-promotie uitgevoerd: shadow_ledger.json = 45 cellen (backup shadow_ledger_backup_20261223_pre_g4.json). Candidaat MON_G4_15m_takerLO; 2 weken live-settlement, kill-switch live-acc<0,45 bij n≥30.
+- G3: script klaar (g3_backfill.py, smoke OK). Data-stand: funding_full GEEN interne gaps (alleen tail), dvol_daily 2.100 dagen (DVOL-gate-as leeft), Deribit-optiehistorie niet publiek beschikbaar (gedocumenteerd beperking).
+- Les: promoteelbaarheid toetsen op NETTO-na-kosten, niet op ruwe acc. v0.110-UI (45 cellen) gebouwd; deploy+G3+sync in DNS-wachtrij.
