@@ -237,3 +237,24 @@ Branding: titel "B·ORCA TERMINAL — FENIX XI3 · v0.105", hsub "FENIX XI3 · v
 - **Gate herzien:** hard = pageerrors==0 && mono && finite && term>=40 (qa_sim1 output "gate.hard_pass"); cov68/cov90 = informationeel per lab (S1-doc-band 0.68±0.05/0.90±0.05 beschrijft het huidige venster niet meer — open item hiermee afgesloten).
 - **Huidige gemeten dekking (pin, 60 ankers):** 15m 0.117/0.167 · 5m 0.033/0.067 · uur 0.367/0.767. S2-leerklok nog dood (ents=1, n68=0): adaptief pad (MEM.simcal) is ontworpen maar触发t pas op live-verkeer met 23u-resolutie.
 - **Volgende werkstream (niet half-shipped):** regime-voorwaardelijke vol/drift-schaling (adaptive k) met eigen backtest; tot dan bands = scenario-kegels, niet geijkte intervallen.
+
+## 2026-12-23 · adaptive-k90 (Xi3.14 / build v0.113) — backtest + shipped widening, QA groen
+
+**Vraag:** regime-voorwaardelijke adaptive-k schaling met eigen backtest (na afwijzing statische k68/k90-recalibratie, sectie hierboven).
+
+**Opzet (adaptive_k.py):** 3×3000 bars verse klines (h3k 20-aug→23-dec, 15m3k 22-nov→23-dec, 5m3k 12-dec→23-dec); per pool 72 train-ankers / 48 test-ankers, embargo ≥500+P bars; **realized coverage** = werkelijke sluiting na P vs band (niet model-zelfdekking); grid ka/kb∈{0,.15,.3,.5} (k68/k90-schaling op disagreement d), s∈{0,.5,1} (drift-blend); d = 0,5·(|vol200/vol500−1| + |mu120−mu500|/vol500), genormaliseerd op train-p90 per lab.
+
+**Bevindingen:**
+- Foutmeting in eerste iteratie gecorrigeerd: gemiddelde-over-paden-dekking ≈ nominaal by constructie (0,57–0,59/0,91–0,95) en vertelde niets; realized-dekking is de meetbare grootheid. Les: coverage-metriek = realized (zoals simcal/pin), nooit path-mean.
+- Static op verse pools: realized uur train 0,18/0,46 test 0,46/0,73; 15m test 0,00/0,04; 5m test 0,00/0,00 → banden zijn in trend/crash-vensters **mis-centered**, niet alleen te krap.
+- k68-vergroting: overshoot op c68 + width-boete; grid-optimum blijft ka≈0.
+- Drift-recentering (dl-blend naar 500-bar gemiddelde): coverage-neutraal tot licht negatief.
+- k90-vergroting op d: uur test c90 0,73→0,81 (kb=0,5) / →0,92 (kb=1,0); 15m 0,04→0,06; c68 vlak; width +0–6%. Enige hendel die consistent werkt.
+
+**Geshipped (v0.113):** k90×(1+0,5·d); d per lab genormaliseerd op bevroren NRM (uur 0,2524 / 15-min 0,3942 / 5-min 0,2920, overig 0,30), geklemd 0..1; k68 en drift ongewijzigd; kill-switch `opts.adapt=0`. Coëfficiënten uit bovenstaande OOS-backtest.
+
+**QA v0.113:** gate.hard_pass=true (pageerrors 0 · mono · finite · term 95). Pin-dekking vóór→na: 15m c68/c90 0,117/0,167 → **0,217/0,233**; 5m 0,033/0,067 → **0,067/0,067**; uur 0,367/0,767 → **0,333/0,850**. c90 omhoog op 15m+uur, c68 omhoog op 15m, uur c68 −0,034 (bewust: kernband niet geraakt, alleen kegel).
+
+**Bekende limiet (eerlijk):** realized-dekking 15m/5m in het crash-venster blijft ver onder nominaal ondanks verbreding (0,06/0,00) — band-parameters zijn niet de fix voor regime-flips; ORACLE-drift (sectie hierboven) blijft enige bewezen route naar 0,94–1,00. S2-simcal (slapend, ents=1) blijft het zelfcorrigerende pad. **F11-kandidaat:** simcal leert óók drift-nudge bij eenzijdige misses ( vereist live settles, 23u-resolutie).
+
+**Bewijs:** adaptive_k.py · adaptive_k_results.json · qa_sim1_v0113_log.txt · _v0113_worker.js md5 177d12b293b143286a0c7b0b1062da97 · build.py --check IDENTIEK.
