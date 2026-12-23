@@ -150,6 +150,8 @@ per batch op ≥1 TF óf ofwel TF-ensemble +1,5pp óf promotion-rijpe cel erbij;
 | 2026-12-21 | Xi2.6 | v0.104: D1-quota-resilience (KV-caches, quota-detectie, last-good stale-vlag) + _deploy.py NO_RB + wrangler-timeout | health d1q:true |
 | 2026-12-21 | Xi1 | v0.99: P0-opruiming, eerlijke versie-markers, automatische qa_state-sync (rollback → v0.98) | Version a9ea6b7c |
 
+- **G1 divergentie-engine (23-12, batch-only, GEEN deploy):** GMATRIX_WORKFLOW.md + g1_divergence.py; 588 cellen → 63 geverifieerd (15m:43/1h:14/4h:6, 1d:0). Top: 4h RSI-hid_bull-highvol lo 0,677 (acc 78,4%, lag 84,3%). Lookahead-poort wierp 33/96 af. Promotie naar shadow-ledger wacht op user-go. Zie G1_SUMMARY_2026-12-23.md.
+
 ## §9 · USER-BESLUTTEN (wachtrij)
 - [x] **Beslist (22-12):** **Optie 2 → F1–F10** is de eenige executie-nummering (B/FB/ACC gevouwen; mapping-allene in `DRAAD.md`). Log-protocol geaccepteerd: **alle 3** onderdelen (DRAAD.md + lees_draad.py + sessieregel). Instructie: "vanaf nu alleen alles maken van deze build totdat het af is helemaal" = autonome uitvoering F1→F10 zonder tussenvragen, behalve user-besluiten die hier al openstáán.
 - [x] **Beslist (22-12, "a en b"):** D-track DERIBIT/COT/F&G = **JA** (gratis, D1 nu gestart) · Coinglass = **nee, uitgesteld** (proxy in features; herzien als ACC8 het echt vraagt) · golden-formules = **(a) ensemble** (opgenomen in ACC8) · confidence-filter tcvd20 = **(a) signaalregel** (opgenomen in ACC5).
