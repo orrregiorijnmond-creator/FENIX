@@ -205,3 +205,20 @@ Branding: titel "B·ORCA TERMINAL — FENIX XI3 · v0.105", hsub "FENIX XI3 · v
 - **Diagnose cron-daily/depth/funding-fails (21–22-12):** Bybit 403 (kline linear/spot, funding, book) + OKX 429 via CF-egress — intermittent (16:10 UTC-run wholly ok, oi 00:10 ok). Primaire pad GHA ingest.yml 02:45 UTC → POST /api/ingest: 61× ok/7d, geen dataverlies. CF-cron is supplement, niet primair.
 - **Nieuwbestand:** 47CWouz\.github\workflows\qa_nightly.yml (04:30 UTC: health ok/v + d1q + stale>26u + branding FENIX XI3 + titel==health-versie + marker-sync; exit 1 + GitHub-issue bij failure). **Actie user:** één keer uploaden naar GitHub (geen git op deze machine; zelfde patroon als ingest.yml).
 - **Lezen voor volgende chat:** FB2 worker-kant + workflow-file DONE; nog over = upload + eerste nachtelijke run verifiëren. Daarna FB3–FB5 (datbronnen, wacht op user-groen).
+
+
+## v0.109 — 2026-12-23 · SHADOW-chip-toggle: root cause + deploy-keten-versterking
+
+**Symptoom:** SHADOW/KALIBRATIE-chips deden niets; paneel bleef leeg (melding uit eerdere sessie: "listener vuurt niet").
+
+**Root cause (bewezen, niet geraden):** `f10_panel_patch.py` verving het v0.107 F9-scriptblok met `h[:i0] + script_new + h[i1+len('</script>'):]` — het verbruikte de OUDE `</script>` maar `script_new` bevatte er geen nieuwe. Gevolg in `_v0108_src.html` (en live): 4× `<script` open, 3× `</script>` dicht → het F10-blok liep door tot EOF; `</body></html>` werd als JS geparseerd → hele blok faalde stil (QA pageerror-catching greep dit niet, alleen runtime-errors). **Les: bouw-asserts moeten tag-balans checken** (`count('<script') == count('</script>')`); die check zit nu vast in de v0.109-patch.
+
+**Tweede bevinding — valse auto-rollback:** eerste 0.109-deploy slaagde (live ok=True) maar `qa_gate` faalde op qa_state-DRIFT doordat /api/health via de edge ouder was dan de HTML (KV/CDN-cache, known since v0.104). Auto-rollback trok daardoor live terug naar v0.108. De les uit v0.105 ("gate-recheck is leidend") was nooit gecodificeerd — nu wel: `tests/qa_gate.py` doet 2× hercheck met 20s ertussen voordat een qa_state-faal als echt geldt. Her-deploy 0.109: QA-GATE PASS, Version d7ae97e4.
+
+**Verificatie (post-fix, zowel lokaal file:// als live):** chip zichtbaar · klik opent paneel met 39 rijen / 4 TF-koppen (n_eff + expR zichtbaar) · tweede klik sluit · 0 pageerrors · health v=0.109 · qa_state CLEAN.
+
+**Overige scan-bevindingen 23-12 (geen actie nodig nu):**
+- `deribit_daily.py` bestaat tóch (SFtRHL4\ingest) en levert daily (dvOL 65,3; csv 21u vers) — eerdere "ontbreekt → heropbouwen" was een pad-verwarring; FENIX-regel gecorrigeerd.
+- health-tail `cron-daily: fail` = bekende intermittente CF-cron (Bybit 403/OKX 429 via CF-egress); primaire GHA-pad draait (funding/klines/depth 23-12 ok; oi op dagschema).
+- Workflows aanwezig in 47CWouz\.github\workflows: calbatch.yml (02:30 UTC settle) · qa_nightly.yml · ingest.yml · corpus.yml · lgbm.yml.
+- calibratie_log: laatste settle 22-12 23:51Z, settled=0, kill_switches=[] — correcte no-op tot eerste verdict-venster.
