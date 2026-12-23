@@ -1,7 +1,7 @@
 # FENIX Xi3 — LEVEND DOCUMENT & WORKFLOW · B·ORCA
 > **Nieuwe chat? Lees dit EERSTE, dan MASTER_STATE.md, dan ROADMAP.**
 > Dit document is levend: elke afgeronde batch, deploy of build-aanpassing wordt hier bijgewerkt (§8 changelog).
-> Laatste update: 2026-12-23 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.109** (Xi3.109) · gebouwd: **v0.112** (Xi3.112) — v0.112 hygiene-build: marker-namespace (CSS-banners nu ORCA-LAAG), stamp_version.py, dns_watcher dynamisch deploy-target, qa_sim1 fixture-verseheidspoort; gate rc=0 · pageerrors=0 · mono=true. Stampt: stamp_version.py --sync-docs; live-truth: MASTER_STATE §2 via qa_state.py --sync.
+> Laatste update: 2026-12-23 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.112** (Xi3.112) · gebouwd: **v0.113** (Xi3.113) — v0.113 adaptive-k90 gebouwd + QA-groen (hard_pass=true); wacht op deploy-go. Stampt: stamp_version.py --sync-docs; live-truth: MASTER_STATE §2 via qa_state.py --sync.
 
 ---
 
@@ -29,7 +29,7 @@ Elke chat heeft een eindig contextvenster. Daarom leeft alle state op disk, niet
 
 ## §2 · Live-status (checked 2026-12-23 via /api/health + losse fetch)
 - **Live: FENIX XI3 · v0.109 / Xi3.11** (versie d7ae97e4, 23-12: SHADOW-chip-toggle-reparatie — ontbrekende `</script>` uit v0.108-patch + qa_gate cache-race-recheck; live geverifieerd: 39 rijen, 0 errs) · daarvóór v0.108 / Xi3.10 (F10-kalibratie + paneel v2 + OG-meta) · QA-GATE PASS (indicators 35/35 · 0 browser-errs).
-  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.112" · marker ORCA-FLWEG-V112 · live draait v0.109 tot deploy.
+  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.113" · marker ORCA-FLWEG-V113 · live draait v0.112 tot deploy.
 - D1-bronnen: funding/klines/oi/depth alle ok (21-12). Let op: `cron-daily fail` in ingest-tail (bestaand issue, geen deploy-regressie).
 - Rollback-keten op disk: `_v0102/_v0103/_v0104/_v0105_worker.js` in 47CWouz (oudere in `_archive/fenix_20261222/`).
   Rollback naar v0.104: `python _deploy.py --rollback`.
@@ -137,6 +137,7 @@ per batch op ≥1 TF óf ofwel TF-ensemble +1,5pp óf promotion-rijpe cel erbij;
 
 ## §8 · CHANGELOG (elke deploy/build/aanpassing — NOOIT overslaan)
 | Datum | FENIX | Wat | Bewijs |
+| 2026-12-23 | Xi3.14 (BUILD v0.113) | **adaptive-k90:** 90%-kegel wijder bij regime-disagreement (k90×(1+0,5·d); d = vol/mu-lag vs bevroren NRM per lab, clamp 0..1; kill-switch opts.adapt=0; k68/drift ongewijzigd). Backtest adaptive_k.py: 3×3000 bars, realized coverage, 72/48 ankers + embargo; uur test c90 0,73→0,81; static-recalibratie blijft afgewezen. QA v0.113 hard_pass=true; pin c90 15m 0,167→0,233 · uur 0,767→0,850. Limiet: 15m/5m crash-venster blijft onder nominaal → F11-kandidaat simcal-drift-nudge. | adaptive_k_results.json · qa_sim1_v0113_log.txt · _v0113_worker.js md5 177d12b2… |
 | 2026-12-23 | Xi3.13 (QA) | **qa_sim1 lab-pin + sim-kalibratie-studie (geen deploy):** pin-replay per expliciete pool (fixture-DATA wisselde tussen deploys → ongepinnte runs onvergelijkbaar); pit-deiler gefixt (/term.length); gate herzien: hard = pageerrors==0 && mono && finite && term>=40, cov68/cov90 informationeel. Studie (60 ankers/pool, train 36 oud / test 24 nieuw, kwantielen exact drift-verschuifbaar): statische k68/k90-herijking AFGEWEZEN op OOS (uur train 0.69/0.92 → test 0.08/0.50); oorzaak drift/vol-lag in dec-rally (drift −2,3%/d vs realized +4,4%/d; ORACLE 0,94–1,00). Volgende werkstream: regime-voorwaardelijke adaptive-k schaling met eigen backtest. | gate.hard_pass=true · pin 15m 0.117/0.167 · 5m 0.033/0.067 · uur 0.367/0.767 · _qa_findings 23-12 |
 | 2026-12-23 | Xi3.12 | **v0.112-build (hygiene, wacht op deploy):** marker-namespace opgeruimd (CSS-laaglabels nu `ORCA-LAAG-Vxxx`; `ORCA-FLWEG-Vxxx` blijft de échte, unieke deploy-marker); `stamp_version.py` = één bron voor doc-versieclaims (FENIX-koptitel + masthead, DRAAD-depel; modes --check/--bump-to/--sync-docs); `dns_watcher.py` deploy-target dynamisch (was vastgepin op 0.110 terwijl v0.111 op disk lag); `qa_sim1.py` fixture-verseheidspoort (borca.html byte-identiek aan src, anders rc=2). QA-gate rc=0 · pageerrors=0 · mono=true · cov68=0.65/cov90=0.97 identiek aan 23-12-ochtendrun = geen regressie. | stamp --check CLEAN · qa_sim1 rc=0 |
 | 2026-12-23 | Xi3.11 | **v0.109-deploy: SHADOW-chip-toggle reparatie (root cause gevonden + gefixt):** f10_panel_patch had de v0.107-F9 `<script>`-blok vervangen maar de afsluitende `</script>` niet teruggezet → 4 `<script>` open / 3 dicht; browser behaviour: F10-blok liep door tot EOF (parse-fout) → chip deed niets, paneel-leeg. Fix: `</script>` heringed + versie-bumps. **Bijlagening deploy-keten:** eerste 0.109-deploy kreeg onteremde auto-rollback door edge-cache-race (health ouder dan HTML) → les uit v0.105 (“gate-recheck is leidend”) was nooit gecodificeerd; nu in `tests/qa_gate.py`: 2× hercheck met 20s ertussen vóór faal-besluit. Her-deploy: QA-GATE PASS · live geverifieerd (chip opent 39 rijen/4 TF-koppen, toggle terug, 0 pageerrors, health v0.109). | Version d7ae97e4 · lokale+live playwright-test · qa_state CLEAN |
