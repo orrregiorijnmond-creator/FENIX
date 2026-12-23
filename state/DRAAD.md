@@ -33,7 +33,7 @@ Directionele accuratie per TF (1d/4h/1h/15m, long+short), bias-vrij: PIT, purged
 - Coinglass ($29/m liquidaties): nee/uitgesteld; herzien als F8 het echt vraagt.
 
 ## Laatste deploy
-v0.109 / Xi3.11 (23-12: SHADOW-chip-toggle reparatie — ontbrekende `</script>` uit v0.108-patch + qa_gate cache-race-recheck). Versie d7ae97e4 · live geverifieerd (39 rijen, 0 errs).
+v0.109 / Xi3.109 (live, geverifieerd 2026-12-23) · gebouwd-wachtend: v0.112 / Xi3.112 — v0.112 hygiene-build: marker-namespace (CSS-banners nu ORCA-LAAG), stamp_version.py, dns_watcher dynamisch deploy-target, qa_sim1 fixture-verseheidspoort; gate rc=0 · pageerrors=0 · mono=true.
 Daaronder: v0.108 / Xi3.10 (23-12: F10-kalibratie + paneel v2 + OG-meta) (qa_nightly GREEN 2026-12-22 04:30 UTC-schema). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken.
 
 ## Belangrijkste paden
@@ -44,7 +44,7 @@ Daaronder: v0.108 / Xi3.10 (23-12: F10-kalibratie + paneel v2 + OG-meta) (qa_nig
 - Deploy: ALLEEN via `47CWouz\_deploy.py` (md5-roundtrip + auto-rollback)
 
 ## Volgende actie
-**F2** (na F1-done 22-12): per-TF indicator-pools codificeren + cel-dekking/coverage uitbreiden (leading=trigger · lagging=filter · regime=gating; geen rescale). F1-levering: schone geverifieerde basis + vastgesteld dat de card-set zelf zwak in-sample is (val-regel leaving 2/8) — de winst zit in nieuwe/verbredeerde kaarten (F2) en regime-gating (F3), zoals voorverwacht. Bijzondere notities uit F1: three_dn_buy OOS 0,667 (n=99, lo 0,585) maar train 0,543 (lo 0,483) → kandidaat voor F2-pool met regime-gating; near_250l_buy n=4 train = nutteloos als losse kaart.
+**Wachtrij (23-12, DNS down):** (1) dns_watcher deployt bij DNS-herstel de nieuwste worker op disk = **v0.112** (dynamisch target; watcher herstarten als die vóór de bump draaide) → g3_backfill → geheugen_sync; (2) **1d-special research** op bevroren CSV's (week-features/langere horizons) of formeel negatief afsluiten; (3) **F10-rest shadow_score.py** (retro-verificatie shadow-ledger + n_eff/autocorrelatie-annotatie) vóór het promotie-besluit over de 44×4h-kampioenen na 2 weken shadow; (4) open user-besluiten: golden-formules-ensemble (#10) + confidence-filter tcvd20 (#12); Coinglass nee/uitgesteld. Historie: F1–F10 + G1–G5 allen DONE (zie leger hierboven); de oude "volgende actie F2"-regel was verouderd (F2 done 22-12) — vervangen door deze wachtrij.
 
 **Geheugen (22-12):** `47CWouz\geheugen_sync.py` = off-machine backup van 11 state-dragers naar FENIX-repo (draaien na elke batch; alleen gewijzigde bestanden). Context-venster blijft Studio-instelling: 32768 → veilig 131072 (RAM-vrijheid checken vóór verhoging: llama-server ~17,5GB, ~7GB vrij).
 
