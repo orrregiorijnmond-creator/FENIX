@@ -33,7 +33,8 @@ Directionele accuratie per TF (1d/4h/1h/15m, long+short), bias-vrij: PIT, purged
 - Coinglass ($29/m liquidaties): nee/uitgesteld; herzien als F8 het echt vraagt.
 
 ## Laatste deploy
-v0.108 / Xi3.10 (23-12: F10-kalibratie + paneel v2 + OG-meta) (qa_nightly GREEN 2026-12-22 04:30 UTC-schema). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken.
+v0.109 / Xi3.11 (23-12: SHADOW-chip-toggle reparatie — ontbrekende `</script>` uit v0.108-patch + qa_gate cache-race-recheck). Versie d7ae97e4 · live geverifieerd (39 rijen, 0 errs).
+Daaronder: v0.108 / Xi3.10 (23-12: F10-kalibratie + paneel v2 + OG-meta) (qa_nightly GREEN 2026-12-22 04:30 UTC-schema). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken.
 
 ## Belangrijkste paden
 - FENIX: `SFtRHL4\FENIX_XI3.md` · State: `SFtRHL4\MASTER_STATE.md` · QA-vindingen: `47CWouz\_qa_findings.md` (+ SFtRHL4-kopie)
