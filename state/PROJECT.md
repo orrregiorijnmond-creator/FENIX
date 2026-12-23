@@ -1,7 +1,16 @@
 # B·ORCA PROJECT.md — statebestand (refresh elke sessie-opening + elke batch-slag)
 > **Nieuwe chat? Start bij `MASTER_STATE.md` (zelfde map): alles-in-één — status, research, wachtrij, regels.**
 > **Nieuwe chat? Start bij `KAART.md` (zelfde map): mappen-overzicht, build/deploy-keten, tokens, versielijn.** (detail-infra)
-{Laatst herzien: 2026-12-20 00:05 · assistent · bron van waarheid = disk, niet chat-geheugen}
+{Laatst herzien: 2026-12-23 · assistent · bron van waarheid = disk, niet chat-geheugen}
+## 2026-12-23 · AUDIT + PIJPLIJN (geen worker-deploy)
+- **Audit:** `CODE_AUDIT_2026-12-23.md` — 14 bevindingen (P0/P1/P2), incl. wat werkt (deploy-bewaking, G1–G5-methodiek) en wat niet (g3-dedup, watcher, feed-drift).
+- **P0 fixes (gedaan, geverifieerd):** g3 tail-replace + dvol-open + timegm; `dns_watcher.py` v2 (single-instance, socket-timeout, 3-hosts, stage-resume — draait als takenachtergrond); `_deploy.py`: `live_ok()` three-state + **auto-rollback bij onverifieerbare deploy** (mismatch/unreachable → vorige worker; NO_RB-bewaking blijft).
+- **P1a build-pijplijn:** `src/` herbouwd uit v0.110 (oud fragment-src → `_archive/src_v0102_fragments`), `mkver.py` (één bron voor versie-tokens: title/h-sub/VERSION/marker/WVER), `build.py` versie-agnostisch. **Bewijs: `build.py --check` herbouwt v0.110 byte-identiek.**
+- **P1b data-pijplijn:** `cells.json` = canonieke 45 shadow-cellen (ledger-feiten + presentievelden, 1-op-1 geverifieerd incl. de 2 `cum_lo_L`-horizonten). `build_views.py` deterministisch → `shadow_ledger.json` + `fluister_feed.json`; **`--check` = IDENTIEK voor beide**. Drift-vondsten bij merge gerepareerd: 6× `note_ledger`, 1× `bron_feed` (G4-promotiecel). f9/f10/f11-patchscripts = historie → `_archive`.
+- **P1c opruiming:** 10 dode bestanden + v0.63-PROJECT-duplicaat gearchiveerd met pointer; `qa_sim1.py` ×2 = twee verschillende poorten (47 tests `borca.html`, SF tests `template.html`) — documenteren, niet deden; `KAART.md`-stub in 47 = bewuste pointer; venv/ms-playwright-dedup **bewust uitgesteld** (breekrisico > winst).
+- **Open (P2):** walk-forward op de gated promotie-cel, non-overlap-CI i.p.v. frac op overlappende trades, kalendermaandvensters, F12 runtime-feed (`/api/feed`), F10-kalibratie opnieuw draaien na cells.json-migratie.
+- **Versiestatus:** live = v0.107; v0.110 (SHADOW-paneel) gebouwd + QA-groen, **wacht op deploy-go**. Deze batch raakte geen worker-code.
+
 ## RESEARCH-DRAAD
 > **Lees `RESEARCH_STATE.md` (BORCA-sandbox) vóór research-werk: status MINE10 + wachtrij + sessie-protocol. Disk = geheugen, chat = vluchtig.**
 
