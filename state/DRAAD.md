@@ -33,7 +33,7 @@ Directionele accuratie per TF (1d/4h/1h/15m, long+short), bias-vrij: PIT, purged
 - Coinglass ($29/m liquidaties): nee/uitgesteld; herzien als F8 het echt vraagt.
 
 ## Laatste deploy
-v0.109 / Xi3.109 (live, geverifieerd 2026-12-23) · gebouwd-wachtend: v0.112 / Xi3.112 — v0.112 hygiene-build: marker-namespace (CSS-banners nu ORCA-LAAG), stamp_version.py, dns_watcher dynamisch deploy-target, qa_sim1 fixture-verseheidspoort; gate rc=0 · pageerrors=0 · mono=true.
+v0.112 / Xi3.112 (live, geverifieerd 2026-12-23) · gebouwd-wachtend: v0.113 / Xi3.113 — v0.113 adaptive-k90 gebouwd + QA-groen (hard_pass=true); wacht op deploy-go.
 Daaronder: v0.108 / Xi3.10 (23-12: F10-kalibratie + paneel v2 + OG-meta) (qa_nightly GREEN 2026-12-22 04:30 UTC-schema). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken.
 
 ## Belangrijkste paden
