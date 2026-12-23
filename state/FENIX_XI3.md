@@ -1,7 +1,7 @@
 # FENIX Xi3 — LEVEND DOCUMENT & WORKFLOW · B·ORCA
 > **Nieuwe chat? Lees dit EERSTE, dan MASTER_STATE.md, dan ROADMAP.**
 > Dit document is levend: elke afgeronde batch, deploy of build-aanpassing wordt hier bijgewerkt (§8 changelog).
-> Laatste update: 2026-12-23 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.108** (geverifieerd via /api/health, 22-12: QA-gate PASS + visuele check SHADOW-paneel)
+> Laatste update: 2026-12-23 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.109** (Xi3.109) · gebouwd: **v0.112** (Xi3.112) — v0.112 hygiene-build: marker-namespace (CSS-banners nu ORCA-LAAG), stamp_version.py, dns_watcher dynamisch deploy-target, qa_sim1 fixture-verseheidspoort; gate rc=0 · pageerrors=0 · mono=true. Stampt: stamp_version.py --sync-docs; live-truth: MASTER_STATE §2 via qa_state.py --sync.
 
 ---
 
@@ -13,6 +13,9 @@
 - **Elke nieuwe deploy heet FENIX XiN** (Xi3.1, Xi3.2, …) — geen losse versienummers meer in communicatie.
   Intern blijft het worker-versienummer (v0.105 e.d.) bestaan; FENIX is de cycli-naam.
 - Canonical URL: https://icy-queen-a1d7.borca.workers.dev/ — **nooit** een version-URL bookmarken.
+- **Naamhiërarchie (les 23-12):** B·ORCA = productnaam (UI-titel, Cloudflare-worker `borca.workers.dev`, research-map);
+  FENIX = cycli-naam (deze cyclus **Xi3**); XiN = deploy-nummer; v0.NNN = interne worker-versie.
+  Communicatie en deploys heten FENIX XiN; "B·ORCA" blijft alleen op die drie infra-/branding-plekken staan.
 
 ## §1 · Context-overdracht protocol (chain of thought blijft leven)
 Elke chat heeft een eindig contextvenster. Daarom leeft alle state op disk, niet in chat:
@@ -25,8 +28,8 @@ Elke chat heeft een eindig contextvenster. Daarom leeft alle state op disk, niet
 5. **Handoff-prompt voor nieuwe chat:** "Lees FENIX_XI3.md + DRAAD.md. Batch F[N] uitvoeren. Begin met §5 van dit document + de DRAAD-leger."
 
 ## §2 · Live-status (checked 2026-12-23 via /api/health + losse fetch)
-- **Live: FENIX XI3 · v0.108** (Version ID c451b3b8, 23-12) · QA-GATE PASS (indicators 35/35 · 0 browser-errs) · KALIBRATIE-chip + SHADOW-paneel v2 (n_eff + expR + demote/EXCL-styling) + OG/SEO-meta.
-  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.105" · marker ORCA-FLWEG-V105 · health v=0.105, d1q:false (quota nu ruim).
+- **Live: FENIX XI3 · v0.109 / Xi3.11** (versie d7ae97e4, 23-12: SHADOW-chip-toggle-reparatie — ontbrekende `</script>` uit v0.108-patch + qa_gate cache-race-recheck; live geverifieerd: 39 rijen, 0 errs) · daarvóór v0.108 / Xi3.10 (F10-kalibratie + paneel v2 + OG-meta) · QA-GATE PASS (indicators 35/35 · 0 browser-errs).
+  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.112" · marker ORCA-FLWEG-V112 · live draait v0.109 tot deploy.
 - D1-bronnen: funding/klines/oi/depth alle ok (21-12). Let op: `cron-daily fail` in ingest-tail (bestaand issue, geen deploy-regressie).
 - Rollback-keten op disk: `_v0102/_v0103/_v0104/_v0105_worker.js` in 47CWouz (oudere in `_archive/fenix_20261222/`).
   Rollback naar v0.104: `python _deploy.py --rollback`.
@@ -134,6 +137,7 @@ per batch op ≥1 TF óf ofwel TF-ensemble +1,5pp óf promotion-rijpe cel erbij;
 
 ## §8 · CHANGELOG (elke deploy/build/aanpassing — NOOIT overslaan)
 | Datum | FENIX | Wat | Bewijs |
+| 2026-12-23 | Xi3.12 | **v0.112-build (hygiene, wacht op deploy):** marker-namespace opgeruimd (CSS-laaglabels nu `ORCA-LAAG-Vxxx`; `ORCA-FLWEG-Vxxx` blijft de échte, unieke deploy-marker); `stamp_version.py` = één bron voor doc-versieclaims (FENIX-koptitel + masthead, DRAAD-depel; modes --check/--bump-to/--sync-docs); `dns_watcher.py` deploy-target dynamisch (was vastgepin op 0.110 terwijl v0.111 op disk lag); `qa_sim1.py` fixture-verseheidspoort (borca.html byte-identiek aan src, anders rc=2). QA-gate rc=0 · pageerrors=0 · mono=true · cov68=0.65/cov90=0.97 identiek aan 23-12-ochtendrun = geen regressie. | stamp --check CLEAN · qa_sim1 rc=0 |
 | 2026-12-23 | Xi3.11 | **v0.109-deploy: SHADOW-chip-toggle reparatie (root cause gevonden + gefixt):** f10_panel_patch had de v0.107-F9 `<script>`-blok vervangen maar de afsluitende `</script>` niet teruggezet → 4 `<script>` open / 3 dicht; browser behaviour: F10-blok liep door tot EOF (parse-fout) → chip deed niets, paneel-leeg. Fix: `</script>` heringed + versie-bumps. **Bijlagening deploy-keten:** eerste 0.109-deploy kreeg onteremde auto-rollback door edge-cache-race (health ouder dan HTML) → les uit v0.105 (“gate-recheck is leidend”) was nooit gecodificeerd; nu in `tests/qa_gate.py`: 2× hercheck met 20s ertussen vóór faal-besluit. Her-deploy: QA-GATE PASS · live geverifieerd (chip opent 39 rijen/4 TF-koppen, toggle terug, 0 pageerrors, health v0.109). | Version d7ae97e4 · lokale+live playwright-test · qa_state CLEAN |
 | 2026-12-23 | Xi3.10 | **F10 uitgevoerd + v0.108-deploy (kalibratie-paneel v2):** `47CWouz\f10_kalibratie.py` — triple-barrier TB (TP 1×ATR14 · SL 1,5×ATR14 · SL eerst bij dubbele touch; dekking 24/39) + n_eff-concurrency-correctie (F5 fut_imb 15m: n 4800→115 · F6 4h cum_lo: conc tot 30×) + kill-switch/demote-regels (n_eff<30→MON · ledger-PROMO maar lo_eff<0,50→DEMOTE) → **21 promo / 10 demote / 6 monitor / 2 EXCL**. Settle-mechanisme (`--settle`) schrijft `calibratie_log.json` (nu correcte no-op; wekelijks via qa_nightly). `f10_panel_patch.py` → v0.108: paneel v2 (n_eff+expR-kolom · demote-oranje · EXCL doorstrepen · KALIBRATIE-chip) + **OG/SEO-meta** (P3-basis). 6 bugs in eigen code gevonden+gefixt+getest (o.a. feed-statusmatching 3dp-vs-4dp, default-EXCL in none-mask-pad, flcal-id-conflict). QA-GATE PASS · live 11/11 checks. | F10_results.json · calibratie_log.json · Version c451b3b8 · health v0.108 |
 |---|---|---|---|
@@ -149,7 +153,9 @@ per batch op ≥1 TF óf ofwel TF-ensemble +1,5pp óf promotion-rijpe cel erbij;
 | 2026-12-22 | Xi3.0 | FENIX-foundation: dit document + opruiming (23+14 items → _archive/fenix_20261222, MANIFEST) + geheugen-rotatie | root schoon, tokens intact, health v0.104 ok |
 | 2026-12-21 | Xi2.6 | v0.104: D1-quota-resilience (KV-caches, quota-detectie, last-good stale-vlag) + _deploy.py NO_RB + wrangler-timeout | health d1q:true |
 | 2026-12-21 | Xi1 | v0.99: P0-opruiming, eerlijke versie-markers, automatische qa_state-sync (rollback → v0.98) | Version a9ea6b7c |
+| 2026-12-23 | — | **Audit-batch (geen deploy):** P0 g3-dedup/dvol/timegm + watcher v2 + `_deploy.py` auto-rollback bij onverifieerbare live; P1a `src/`+`mkver.py`+versie-agnostische `build.py` (check=byte-identiek); P1b `cells.json`-canon + `build_views.py` (check=identiek; 6 note_ledger + 1 bron_feed-drift gerepareerd); P1c 10 dode bestanden gearchiveerd + pointer. Zie `CODE_AUDIT_2026-12-23.md` + `_archive/README_2026-12-23.md`. Live blijft v0.107; v0.110 wacht op go. |
 
+- **G2 cluster-merge + positionering (23-12, batch-only, GEEN deploy):** g2_cluster_merge.py; 63 G1-cellen → 14 clusters (15m:6/1h:3/4h:5), alle 14 promo-rijp; 42 gate-survivors (BH per cluster-familie, q=0,10). Top: 4h CMF reg_bull highvol acc 79,1% (n=43, lo 0,673); 4h RSI+MACD-hist hidden-bull fuseren tot 1 cluster (acc 69,5% n=131 lo 0,625 — het was 1 edge, niet 2); sterkste gate: 15m reg_bear mega-cluster (16 leden) + taker_lo acc 75,0% (n=168, lo 0,691 vs basis 54,3%). Bestanden: G2_results.json + G2_SUMMARY_2026-12-23.md.
 - **G1 divergentie-engine (23-12, batch-only, GEEN deploy):** GMATRIX_WORKFLOW.md + g1_divergence.py; 588 cellen → 63 geverifieerd (15m:43/1h:14/4h:6, 1d:0). Top: 4h RSI-hid_bull-highvol lo 0,677 (acc 78,4%, lag 84,3%). Lookahead-poort wierp 33/96 af. Promotie naar shadow-ledger wacht op user-go. Zie G1_SUMMARY_2026-12-23.md.
 
 ## §9 · USER-BESLUTTEN (wachtrij)
@@ -162,3 +168,7 @@ per batch op ≥1 TF óf ofwel TF-ensemble +1,5pp óf promotion-rijpe cel erbij;
 - [ ] **Wacht:** shadow-promotie 44 4h-kampioenen — zit nu in ACC10 (na 2 weken shadow-data).
 
 - **22-12 · v0.107 (F9 SHADOW-scorebord)**: fluisterlaag-krijg chip `SHADOW` (in flhead, want #flstrip is hidden sinds v0.71-slim) + paneel met 39 shadow-cellen (F2–F8) per TF: hitrate, Wilson-90%-ondergrens, n, horizon, status (promo-rijp/monitor/uitsluiten). Additief eigen IIFE, geen closure-ingreep. Lessons: (a) `<title>`+h-sub hardcoderen op elke versie-bump (qa_state checkt raw HTML); (b) geen dubbele JSON-wrapper bij inline data; (c) visuele check vóór 'af' — chip was onzichtbaar door verborgen strip. Version ID c59b038f-e324-4ea3-ba1d-12d1467c4027. 2 eerdere runtimes: auto-rollback hield live veilig (qa_state-drift door cache/hardcode).
+
+- **23-12 · G-matrix G4+G5 (research, geen deploy):** G4 walk-forward (rolling 6m-vensters) op de 14 G2-clusters: 8 STANDHOUDT / 6 MORSTIG — 4h-edges deels regime-afhankelijk. G5 kosten-na-executie (taker 14bps / maker 6 / stress 20) op 10 cellen: enige netto-winnaar = 15m reg_bear k16 + taker_lo-gate (acc 75,0% n=168, netto +22,0/+30,0/+16,0 bps, breakeven-acc 55,7%, jaarconsistent). Shadow-ledger 39→45: promotiekandidaat MON_G4_15m_takerLO + 5× 4h-watchlist ( eerlijke G4-verdicts erbij); de 8 STANDHOUDT-clusters NIET gepromoveerd (G5 bewijst netto negatief). v0.110 SHADOW-paneel (45 cellen) gebouwd + node-check + md5-roundtrip OK — deploy wacht op DNS (dns_watcher.py automatiseert de wachtrij: deploy → g3_backfill → geheugen_sync). Bestanden: 47CWouz\{g4_walkforward,g5_costs,f11_v0110_patch,g3_backfill,dns_watcher}.py + G4/G5_results.json.
+
+- **23-12 · G4B + F12 + v0.111 (gebouwd; queue blijft 0.110):** G4B gated walk-forward + non-overlap CI's: gated cel STANDHOUDT 6/6 vensters (slechtste 0,704; meetbaar vanaf 2024-10 want taker_lo-gate vuurt recent), Wilson OOS [67,9; 80,9], non-overlap n=112 [71,1; 85,9], block-bootstrap L=64 acc [68,5; 85,3] / taker-net [+15,8; +59,9] bps; frac-dun Wilson-ondergrenzen: STANDHOUDT-set ≥0,67 vs MORSTIG ≤0,43 (47CWouz\{g4b_gated_walkforward.py, G4B_results.json, G4B_SUMMARY_2026-12-23.md}). F12: GET `/api/feed` in post.js (single source cells.json → 45 cellen, no-store) + build_views-injector/-check; src 0.110→0.111, `_v0111_worker.js` (md5 0745a325…) + node --check + build --check IDENTIEK + route-test GET 200 / POST 404. Fixture-modernisering: `borca.html` hergegenereerd + `template.html` ververst naar v0.111; beide qa_sim1 groen (0 app-pageerrors, mono=true; nieuwe baseline cov68≈0,64 · cov90≈0,97–1,00 — zie _qa_findings-sectie 23-12). **Deploy-queue ongewijzigd op 0.110; v0.111 wacht op go.**
