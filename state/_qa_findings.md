@@ -222,3 +222,11 @@ Branding: titel "B·ORCA TERMINAL — FENIX XI3 · v0.105", hsub "FENIX XI3 · v
 - health-tail `cron-daily: fail` = bekende intermittente CF-cron (Bybit 403/OKX 429 via CF-egress); primaire GHA-pad draait (funding/klines/depth 23-12 ok; oi op dagschema).
 - Workflows aanwezig in 47CWouz\.github\workflows: calbatch.yml (02:30 UTC settle) · qa_nightly.yml · ingest.yml · corpus.yml · lgbm.yml.
 - calibratie_log: laatste settle 22-12 23:51Z, settled=0, kill_switches=[] — correcte no-op tot eerste verdict-venster.
+
+
+## 2026-12-23 · hygiene-batch (v0.112) — bevindingen + fixes
+- **Watcher-pin:** dns_watcher STAGES had de deploy vastgepin op 0.110 terwijl v0.111 op disk lag → bij DNS-herstel zou een verouderde build live gegaan zijn. Fix: target = nieuwste `_vNNN_worker.js` bij watcher-start (gelogd in DNS_WATCHER_LOG.txt). Bewust behaviour: na rc=0 geen re-deploy; nieuwere build = watcher herstarten of handmatig.
+- **Stale fixture-risico:** qa_sim1 testte `borca.html` zonder verseheidseis. Fix: byte-compare met `src/ui/index.html`, anders rc=2 + ververst-instructie. (Fixture was op dit moment wel byte-identiek — het was een gat, geen actuele breuk.)
+- **Marker-namespace:** 6 CSS-laaglabels deelden het `ORCA-FLWEG-Vxxx`-prefies met de échte deploy-marker (7 grep-hits). Fix: labels hernoemd naar `ORCA-LAAG-Vxxx`; `ORCA-FLWEG-Vxxx` nu uniek; stamp --check bewaakt dit.
+- **Doc-drift:** FENIX-koptitel/masthead en DRAAD-depel herhaalden versies handmatig (masthead stond nog op v0.105, DRAAD "Volgende actie" nog op F2). Fix: `stamp_version.py --sync-docs` bezit die regels; `--check` faalt bij drift. MASTER §2 blijft eigendom van `qa_state.py --sync` (netwerk-truth) — geen dubbele eigendom.
+- **Observatie (geen actie):** qa_sim1 cov68=0.65/cov90=0.97 identical in 23-12 ochtendrun en nu → geen regressie door hygiene-changes; de S1-doc-band (0.68±0.05 / 0.90±0.05) beschrijft het huidige datavenster niet meer. User-besluit: band herijken of docs bijwerken.
