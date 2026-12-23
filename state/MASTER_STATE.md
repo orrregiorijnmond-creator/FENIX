@@ -13,8 +13,8 @@
   na elke deploy user vragen: behouden of terugrollen.
 - Machine: RTX 2000 Ada 8GB · ~56GB RAM · build/deploy-map 47CWouz · llama-server Qwen4-35B-A3B (losse draad).
 
-## §2 Infra / deploy-status _____________________________________________________________________________________(checked 2026-12-23 00:33 UTC — qa_state.py; bron van waarheid = /api/health + live HTML)_____________________________________________________________________________________
-- **Live: v0.109** — geverifieerd 2026-12-23 00:33 UTC via /api/health + live HTML (qa_state.py). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken (bevroren snapshot = zombie-link).
+## §2 Infra / deploy-status ______________________________________________________________________________________(checked 2026-12-23 07:49 UTC — qa_state.py; bron van waarheid = /api/health + live HTML)______________________________________________________________________________________
+- **Live: v0.112** — geverifieerd 2026-12-23 07:49 UTC via /api/health + live HTML (qa_state.py). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken (bevroren snapshot = zombie-link).
 - **v0.98 (regime-stack) + v0.99 (P0-opruiming, eerlijke versie-markers, automatische qa_state-sync) zijn LIVE**
   (2026-12-21, Version ID a9ea6b7c-e687-4b97-849a-5e0225ccc3c9). Rollback: `_deploy_v099.py --rollback` → v0.98.
 - URL: https://icy-queen-a1d7.borca.workers.dev/ · build/deploy: 47CWouz (deploy-scripts v025→v099).
@@ -35,6 +35,7 @@
 4. **Stijl-eenwording UI** (G1, v0.84): fonts 25→7 maten, radii→3+pil, stray hex→tokens; rest semantisch/bewust.
 
 5. **G1 divergentie-engine** (23-12-2026 · GMATRIX_WORKFLOW.md · g1_divergence.py): 588 cellen (7 indicators × 4 signaaltypes × 3 vol-gates × 4 TF's × H's) → 114 BH → 96 promo-rijp → **63 geverifieerd na lookahead-poort** (15m:43 · 1h:14 · 4h:6 · 1d:0). Top: 4h H30 RSI hid_bull highvol acc 78,4% (lag 84,3%, n=51, lo 0,677) · 4h H30 CMF reg_bull highvol 79,1% (n=43) · 4h H30 hist hid_bull 71,3% (n=115). 33/96 vielen af op 1-bar-lag-Δ≤-2pp. 1d = 0 promo-rijp (familie is intraday/swing). Bestanden: 47CWouz\G1_{results,candidates,candidates_verified}.json · G1_SUMMARY_2026-12-23.md. Promotie naar shadow-leder wacht op user-go.
+6. **G2 cluster-merge + positionering** (23-12-2026 · g2_cluster_merge.py · G2_results.json): 63 cellen → 14 clusters, alle promo-rijp; 42 gate-survivors. 4h-top: CMF reg_bull 79,1% (n=43) + RSI/MACD hidden-bull-ensemble 69,5% (n=131). Beste positionering-poort: taker-ratio (15m reg_bear+taker_lo 75,0% n=168). Deribit-data nog nagenoeg leeg (1 regel) → G3-backfill. Promotie naar shadow-ledger wacht op user-go.
 
 ### Bezig / open
 - **Validatie-poort (run 2026-12-21 12:09, validate_mine10.py):** poort v2 = sig-n≥25 & beide OOS-helften (n≥8) acc≥60%. **57/57 PASS** (3 uur_dag-champs overgeslagen: geen regime-mask). Output: VALIDATE_RESULTS.md.
@@ -58,3 +59,9 @@
 - **BORCA-researchmap** `C:\Users\tayla\Documents\Unsloth Studio\Projects\BORCA-ad59c78e\sandbox`: mine10.py · regime_bench.py · validate_mine10.py · acc_work\{15m,1h,4h,1d,funding,spot_taker}.csv · MINE10_* · R*.json · VALIDATE_RESULTS.md.
 - **47CWouz**: _build_v0NN.py · _v0NN_src.html · _v0NN_worker.js · _deploy_v0NN.py (rollback-keten).
 - Sessie-protocol: lees MASTER_STATE.md + PROJECT.md; werk MASTER bij na elke stap; lange runs = background + log; output altijd naar disk.
+
+## §6 · G-matrix-stand 23-12-2026 (actualiseert de §4-wachtrij)
+- G1✅ G2✅ G4✅ (8 STANDHOUDT / 6 MORSTIG) G5✅ (1/10 winnaar na kosten: taker_lo-cel, netto +22 bps) · G3-script✅ (wachtrij).
+- Shadow-ledger 45 cellen; 1 promotiekandidaat (MON_G4_15m_takerLO, 2 weken settlement + kill-switch).
+- Wachtrij (DNS-down 23-12): deploy v0.110 → g3_backfill → geheugen_sync; dns_watcher.py (47CWouz) automatiseert zodra netwerk terug is.
+- UI blijft de laatste batch (user-regel) — dit is de backend-/datenlaag.
