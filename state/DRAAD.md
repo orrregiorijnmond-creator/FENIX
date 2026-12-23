@@ -1,5 +1,5 @@
 # DRAAD.md — B·ORCA draad-bewaring (levend document)
-_Bijgewerkt: 2026-12-22 · Actualisatie-plicht: assistant, bij ELKE batch-slag/deploy/besluit — geen uitzonderingen._
+_Bijgewerkt: 2026-12-23 · Actualisatie-plicht: assistant, bij ELKE batch-slag/deploy/besluit — geen uitzonderingen._
 **Doel:** één pagina = de actuele draad. Nieuwe chat of versmolten context → draai `python 47CWouz\lees_draad.py` (of lees dit bestand). Nooit de draad uit het hoofd redeneren.
 
 ## Missie
@@ -17,13 +17,13 @@ Directionele accuratie per TF (1d/4h/1h/15m, long+short), bias-vrij: PIT, purged
 | F1 | Nullijn-verificatie + dode kaarten eruit + train-split-herkalibratie + snapshot | B1 | ACC1 (herdoen) | 1d+4h | **DONE 22-12** | eerlijk negatief t.o.v. poort: harness identiek gereproduceerd; basis-replica exact 0,541/0,564; dode-kaarten-uit +0,4/+0,5pp (ruis); rekalibratie leaving 2/8 kaarten, geen winst → F1_rekalibratie_results.json |
 | F2 | Per-TF indicator-pools + cel-dekking/coverage uitbreiden (leading=trigger · lagging=filter · regime=gating) | B2 | ACC2 | alle 4 | **DONE 22-12** | POORT GEHAAL: promotion-rijpe cellen 1h (meanrev_S 0,548 n=4435 lo=0,536) + 15m (meanrev_S 0,530 n=16749 lo=0,524), beide 25/26-stabiel; 1d gated H5 0,594 vs nullijn 0,541 maar vs eigen ongeate +1,8pp = ruis; 4h eerlijk negatief (F3-materiaal); inzicht: intraday-edge in lage-vol-half, daily in hoge-vol-half → F2_pool_results.json |
 | F3 | Regime-shift: regime-voorwaardelijke gewichten (HMM4 × vol-kwartiel, purged CV) ⭐ | B3 | ACC3 | alle 4 | **DONE 22-12** | POORT GEHAAL via 11 promo-rijpe cellen (1h×5, 15m×5, 1d×1); purged-CV intraday stabiel (15m median 0,528 min 0,510 · 1h 0,534 min 0,506); 1d/4h ensemble eerlijk negatief, 4h blijft zonder edge → F4/F5/F6; les: regime-gewichten wonnen niet van globaal op ensemble-niveau, wel op individuele kaarten; `f3_regime.py` → F3_regime_results.json + shadow_ledger.json (15 cellen) |
-| F4 | Daily-context filter voor intraday (EMA200+HMM4+vol) | B4 | ACC4 | 1h/15m | open | — |
-| F5 | Order-flow-laag: taker-imbalance + CVD-divergentie + tcvd20-confidence-filter | B5 | ACC5 | 1h/15m/4h | open | — |
-| F6 | Funding-dynamiek: momentum + event-triggers (naast z-score-contrarian) | B6 | ACC6 | 1d/4h | open | — |
-| F7 | **Afwegingkader:** gekaleibreerd stacking per TF (log-odds + Brier i.p.v. stemming) + online weging-leren | B7 | ACC7 | alle 4 | open | — |
-| F8 | Event-laag + bron-uitbreiding: DVOL/gamma (D1) + COT (D2) + F&G (D3) + liquidatie-proxy + short/long-clusters + golden-formules | B8+D1–3 | ACC8 | alle 4 | D1 gestart | — |
-| F9 | **Fluisterlaag-koppeling:** indicatoren uit de grafiek → fluisterzinnen; hitrate+n per signaal vervlochten; red-team op claims | nieuw | — | backend/UI | open | — |
-| F10 | Live kalibratielus + n_eff/triple-barrier + shadow 44×4h + eind-integratie F1–F9 | B9+B10 | ACC9+10 | alle 4 | open | — |
+| F4 | Daily-context filter intraday | B4 | ACC4 | 1h/15m | **DONE 22-12** | uitgevoerd; kaarten+cellen in shadow_ledger; F10-n_eff-oordeel = monitor, geen promo-cel |
+| F5 | Order-flow-laag (taker-imbalance/CVD) | B5 | ACC5 | 1h/15m/4h | **DONE 22-12** | nominaal OOS 0,51–0,52; n_eff-correctie (conc tot 78×) → monitor; eerlijk negatief |
+| F6 | Funding-dynamiek | B6 | ACC6 | 1d/4h | **DONE 22-12** | 4h z30_hi OOS 0,589 (n=163) maar n_eff=29 → monitor; eerlijk negatief na correctie |
+| F7 | **Afwegingkader:** stacking per TF (log-odds+Brier) | B7 | ACC7 | alle 4 | **KADER DONE 22-12** | logistisch P(up)+Brier per TF gedraaid (F7_results); cells door F10 n_eff-getoetst; online weging-leren = uitbreiding |
+| F8 | Event-laag + bron-uitbreiding | B8+D1–3 | ACC8 | alle 4 | **DEELS DONE** | F&G-condities geëvalueerd op 4h-cellen; DVOL-bewust → 2 EXCL; D2-COT open; deribit_daily.py ontbreekt op disk |
+| F9 | **Fluisterlaag-koppeling** | nieuw | — | backend/UI | **DONE 22-12 (v0.107)** | SHADOW-scorebord 39 cellen live; zinnen-laag (fluister-feed-koppeling per signaal) = uitbreiding |
+| F10 | Live kalibratielus + n_eff/TB + integratie | B9+B10 | ACC9+10 | alle 4 | **KERN DONE 23-12 (v0.108)** | TB 24/39 · n_eff-kill-switch (21/10/6/2) live in paneel · settle-log draait ( eerste venster op nieuwe bars) · 44×4h-shadow bewaakt via qa_nightly |
 
 ## Serie-geschiedenis (waarom de verwarring — mapping-tabel is de eenige waarheid)
 `B1–B10` (BATCHES_10.md v2, pool- & regime-gedreven, 22-12) → `FB1–FB10` (FENIX eerste versie, +D-track) → `ACC1–ACC10` (Xi3.4-integratie) → **`F1–F10`** (Xi3.5, actueel, deze tabel). Oude namen alleen hierin als "oud-" kolom; communicatie en code gebruiken uitsluitend F-nummers.
@@ -33,7 +33,7 @@ Directionele accuratie per TF (1d/4h/1h/15m, long+short), bias-vrij: PIT, purged
 - Coinglass ($29/m liquidaties): nee/uitgesteld; herzien als F8 het echt vraagt.
 
 ## Laatste deploy
-v0.106 / Xi3.3 (qa_nightly GREEN 2026-12-22 04:30 UTC-schema). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken.
+v0.108 / Xi3.10 (23-12: F10-kalibratie + paneel v2 + OG-meta) (qa_nightly GREEN 2026-12-22 04:30 UTC-schema). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken.
 
 ## Belangrijkste paden
 - FENIX: `SFtRHL4\FENIX_XI3.md` · State: `SFtRHL4\MASTER_STATE.md` · QA-vindingen: `47CWouz\_qa_findings.md` (+ SFtRHL4-kopie)
