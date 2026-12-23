@@ -47,3 +47,14 @@ Daaronder: v0.108 / Xi3.10 (23-12: F10-kalibratie + paneel v2 + OG-meta) (qa_nig
 **F2** (na F1-done 22-12): per-TF indicator-pools codificeren + cel-dekking/coverage uitbreiden (leading=trigger · lagging=filter · regime=gating; geen rescale). F1-levering: schone geverifieerde basis + vastgesteld dat de card-set zelf zwak in-sample is (val-regel leaving 2/8) — de winst zit in nieuwe/verbredeerde kaarten (F2) en regime-gating (F3), zoals voorverwacht. Bijzondere notities uit F1: three_dn_buy OOS 0,667 (n=99, lo 0,585) maar train 0,543 (lo 0,483) → kandidaat voor F2-pool met regime-gating; near_250l_buy n=4 train = nutteloos als losse kaart.
 
 **Geheugen (22-12):** `47CWouz\geheugen_sync.py` = off-machine backup van 11 state-dragers naar FENIX-repo (draaien na elke batch; alleen gewijzigde bestanden). Context-venster blijft Studio-instelling: 32768 → veilig 131072 (RAM-vrijheid checken vóór verhoging: llama-server ~17,5GB, ~7GB vrij).
+
+
+## G-matrix · batch G1 (23-12-2026 · autonoom, tools weer werkend in Studio-chat)
+**Wat gemeten:** divergentie-engine G1: 7 indicators (MACD/hist/RSI/Stoch/OBV/CMF/CVD-proxy) × 4 signaaltypes (reg_bull/bear, hid_bull/bear) × 3 vol-gates × H-per-TF = 588+ cellen over 15m/1h/4h/1d, pure OHLCV. Poort: Wilson-lo>0,50 · n≥30 · 25/26-stabiel · BH-FDR q=0,10 · NW-t · lookahead (1-bar lag Δ>-2pp).
+**Uitslag:** 588 cellen → 114 BH → 96 promo-rijp → **63 geverifieerd na lookahead** (15m:43 · 1h:14 · 4h:6 · 1d:0). Pre-criteria 'GESLAAGD (≥3 over ≥2 TF)' ruimschoots gehaald.
+**Sterkst (lo OOS):** 4h H30 RSI hid_bull highvol 78,4% (lag 84,3%, n=51, lo 0,677) · 4h H30 CMF reg_bull highvol 79,1% (n=43, lo 0,673) · 4h H30 hist hid_bull highvol 71,3% (n=115, lo 0,639) · 15m H16 hist reg_bull highvol 59,4% (n=421) · 15m cvd reg_bull 57,8% (n=982).
+**Les 1:** 33/96 vielen af op lookahead — signal-acc was deels executiesnelheid; poort werpt uit, ensemble-baseline blijft H5 54,1%/H10 56,4% maar top-survivors individueel 57–79%.
+**Les 2:** 1d-leverde 0 promo-rijpe cellen (3 BH) — divergentiefamilie is een intraday/swing-fenomeen, niet daily.
+**Les 3:** smoke-test ving een eigen test-data-bug (OBV = price-sign, geen mfm) vóór de echte run — workflow-regel 3 werpt zijn salaris.
+**Volgende:** G2 positionering-merge (taker/dvol/fng op 4h-survivors) · deduplicatie/correlatie-clustering van de 63 (macd/hist/stoch/rsi overlappen) · shadow-ledger alleen op user-go.
+**Bestanden:** 47CWouz\{g1_divergence.py, G1_results.json, G1_candidates.json, G1_candidates_verified.json, G1_SUMMARY_2026-12-23.md} · SFtRHL4\GMATRIX_WORKFLOW.md.
