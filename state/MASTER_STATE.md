@@ -13,8 +13,8 @@
   na elke deploy user vragen: behouden of terugrollen.
 - Machine: RTX 2000 Ada 8GB · ~56GB RAM · build/deploy-map 47CWouz · llama-server Qwen4-35B-A3B (losse draad).
 
-## §2 Infra / deploy-status _______________________________________________________________________________________(checked 2026-12-23 08:08 UTC — qa_state.py; bron van waarheid = /api/health + live HTML)_______________________________________________________________________________________
-- **Live: v0.112** — geverifieerd 2026-12-23 08:08 UTC via /api/health + live HTML (qa_state.py). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken (bevroren snapshot = zombie-link).
+## §2 Infra / deploy-status _________________________________________________________________________________________(checked 2026-12-24 00:03 UTC — qa_state.py; bron van waarheid = /api/health + live HTML)_________________________________________________________________________________________
+- **Live: v0.114** — geverifieerd 2026-12-24 00:03 UTC via /api/health + live HTML (qa_state.py). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken (bevroren snapshot = zombie-link).
 - **v0.98 (regime-stack) + v0.99 (P0-opruiming, eerlijke versie-markers, automatische qa_state-sync) zijn LIVE**
   (2026-12-21, Version ID a9ea6b7c-e687-4b97-849a-5e0225ccc3c9). Rollback: `_deploy_v099.py --rollback` → v0.98.
 - URL: https://icy-queen-a1d7.borca.workers.dev/ · build/deploy: 47CWouz (deploy-scripts v025→v099).
