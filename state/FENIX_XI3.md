@@ -1,7 +1,7 @@
 # FENIX Xi3 — LEVEND DOCUMENT & WORKFLOW · B·ORCA
 > **Nieuwe chat? Lees dit EERSTE, dan MASTER_STATE.md, dan ROADMAP.**
 > Dit document is levend: elke afgeronde batch, deploy of build-aanpassing wordt hier bijgewerkt (§8 changelog).
-> Laatste update: 2026-12-26 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.127** (Xi3.127) · gebouwd: **v0.127** (Xi3.127) — batch B-S1/S2/S4: feiten-quota + jij-bank + slot-bank + worker FRONT-feiten. Stampt: stamp_version.py --sync-docs; live-truth: MASTER_STATE §2 via qa_state.py --sync.
+> Laatste update: 2026-12-26 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.128** (Xi3.128) · gebouwd: **v0.128** (Xi3.128) — QA-GATE PASS (120 ankers, 0 pageerrors, indicatoren 35/35) · F1+F2 live geverifieerd · lint-caps + tien-daagse-cijfer front-fix. Stampt: stamp_version.py --sync-docs; live-truth: MASTER_STATE §2 via qa_state.py --sync.
 
 ---
 
@@ -29,7 +29,7 @@ Elke chat heeft een eindig contextvenster. Daarom leeft alle state op disk, niet
 
 ## §2 · Live-status (checked 2026-12-23 via /api/health + losse fetch)
 - **Live: FENIX XI3 · v0.109 / Xi3.11** (versie d7ae97e4, 23-12: SHADOW-chip-toggle-reparatie — ontbrekende `</script>` uit v0.108-patch + qa_gate cache-race-recheck; live geverifieerd: 39 rijen, 0 errs) · daarvóór v0.108 / Xi3.10 (F10-kalibratie + paneel v2 + OG-meta) · QA-GATE PASS (indicators 35/35 · 0 browser-errs).
-  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.127" · marker ORCA-FLWEG-V127 · live draait v0.127 tot deploy.
+  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.128" · marker ORCA-FLWEG-V128 · live draait v0.128 tot deploy.
 - D1-bronnen: funding/klines/oi/depth alle ok (21-12). Let op: `cron-daily fail` in ingest-tail (bestaand issue, geen deploy-regressie).
 - Rollback-keten op disk: `_v0102/_v0103/_v0104/_v0105_worker.js` in 47CWouz (oudere in `_archive/fenix_20261222/`).
   Rollback naar v0.104: `python _deploy.py --rollback`.
@@ -185,3 +185,11 @@ per batch op ≥1 TF óf ofwel TF-ensemble +1,5pp óf promotion-rijpe cel erbij;
 - **23-12 · Integraal voorstel v1 (plan-document, geen deploy):** `SFtRHL4\PROPOSAL_INTEGRAAL_2026-12-23.md` — counteragent-debat (VOORSTEL→COUNTER→UITSpraak) over 12 items (state-flow-ensemble, kalender, causale regime-engine, conformal-ACI, HMM batch-only, kostenbeleid verscherpt naar >+30bps stress, regime-voorwaardelijke settlement, data-gaten DVOL/intraday-flow/OI, build_gate.py, LLM batch-assistent, stoplijst + één begrensde interactie-sweep, TF-verdict-dashboard) + batch-routekaart P0–P4 + kill-switches + 3 open user-besluiten.
 - **23-12 · P0-batch uitgevoerd (geen deploy):** (1) `build_gate.py` — één pre-deploy-poort, 5 stappen (stamp-check, node --check worker, blob-md5==src, qa_sim1 met playwright, qa_state), versies/paden van disk; eerste run 20:48 UTC **PASS** 5/5. (2) g3 DVOL-400 **fixed**: resolution=1D + start/end_timestamp → 5 balken opgehaald, 1 nieuw, totaal 2101 (was HTTP 400). (3) `calbat.py` kalender-battery over 15m/1h/4h/1d (bracket-assign fix, BH-FDR per TF-familie, sign-OOS 70/30): FDR-pass 51/17/6/1 cellen maar **alle OOS-netten negatief** (−0,1 tot −62 bps) → kalender dood als zelfstandig lid; counter-uitspraak B empirisch bevestigd (CALBAT_results.json). (4) `shadow_settle.py` settlement per regime-bucket voor MON_G4_15m_takerLO: full_oos HOUDT n=168 acc 75% lo 0,679 net +22bps; bear/low (0,773) en bull/low (0,684) HOUDT, high-buckets TE-DUN, **geen kills**; live-venster n=0 (settlement loopt, monitor herroepbaar) (SHADOW_SETTLE_results.json).
 - **26-12 · v0.127 (batch B-S1/S2/S4 — fluisterlaag-diversiteit)**: (1) front-feiten naar worker: /api/context-ppush → ORCA_LATEST.snap.facts, brainFacts krijgt FRONT-feiten (≤8) + brainFiller-4U-vangnet gebruikt browser-feiten; (2) feiten-quota: FL._fhist markeert gebruikte feitenfamilies met 3-generaties-vermoeidheid + valfallback — QA ving ontbrekende schrijf-kant (RSI zat in 6/9 pols-zinnen, nu ≤5/9); (3) 7 nieuwe feitenfamilies (chg5, ETF-stroom, sessie-volatiliteit, funding-extreem, CCI, patroon-staart, volume-ratio) + S2B-verbandenband (beschikbaarheids-poort) + GJIJ jij-bank (4 richtingen, vervangt TGT bij vuur) + angle-hints; (4) worker: arc 1100→1600, cone 1300→1800, facts 900→1250. QA: qa_sim1 hard_pass, _qa_v0127_visual LOCAL+LIVE PASS, stamp --check CLEAN. Deploy: eerste poges vals-DRIFT door /health-edge-cache (title was al v0.127) → auto-rollback; re-deploy na 90s settle SUCCESS (les batch-8 #2 bevestigt). Bekende polish (bestond al): chip-ruimte om slot-waarden (“( 15)”) + lowercase na punt in echo. Version ID 6d4400a7-278d-4221-a5df-5a9b8156078b.
+
+### v0.128 (26-12) — audit-fixes + fluisterlaag-taalpoets
+- **F1:** /api/metrics heeft nu `live:{nDone,n68,c68}` (== byEngine-som, altijd consistent) + `calTs` i.p.v. de dubzinnige top-level n68/c68 die 0 leek terwijl byEngine 4 toonde. Live geverifieerd.
+- **F2:** /api/gbm was POST-only (v0.90 batch-GBM) — GET gaf "onbekend-endpoint". Nu GET = observatie van de huidige gbm4h-state. Live: 200 + state.
+- **Front-taal:** lintTxt kapitaliseert nu na een punt ("…3 dn. het…" → "Het") + haakjes-spaties ("( 15)"/"15 ,") weg; echo-bankfacten worden als eigen zin `cap()` i.p.v. `lcWord()`; zinnengenerator-fout "tien-daarrencijfer" → "tien-daagse cijfer".
+- **Deploy-les:** QA-poort draait via sys.executable → deployen moet met `.venv-qa\Scripts\python.exe` + `PLAYWRIGHT_BROWSERS_PATH=<project>\ms-playwright`; systeem-python gaf ModuleNotFoundError → vals-rollback (v0.128 herdeployed, QA-GATE PASS).
+- **Stamp:** bump-to 0.128 + fixture-copy + sync-docs (--live én --built!) → --check CLEAN.
+- **Open (batch B rest):** modelkeuze llama vs mistral data-gestuurd (A/B draait al, brainstats), corpus-frequentie (~11,7u) bevestigen als intentie, chips-Budget soft-target monitor.
