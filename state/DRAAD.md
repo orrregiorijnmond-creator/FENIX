@@ -33,7 +33,7 @@ Directionele accuratie per TF (1d/4h/1h/15m, long+short), bias-vrij: PIT, purged
 - Coinglass ($29/m liquidaties): nee/uitgesteld; herzien als F8 het echt vraagt.
 
 ## Laatste deploy
-v0.127 / Xi3.127 (live, geverifieerd 2026-12-26) · gebouwd-wachtend: v0.127 / Xi3.127 — batch B-S1/S2/S4: feiten-quota + jij-bank + slot-bank + worker FRONT-feiten.
+v0.128 / Xi3.128 (live, geverifieerd 2026-12-26) · gebouwd-wachtend: v0.128 / Xi3.128 — QA-GATE PASS (120 ankers, 0 pageerrors, indicatoren 35/35) · F1+F2 live geverifieerd · lint-caps + tien-daagse-cijfer front-fix.
 Daaronder: v0.108 / Xi3.10 (23-12: F10-kalibratie + paneel v2 + OG-meta) (qa_nightly GREEN 2026-12-22 04:30 UTC-schema). Canonical: https://icy-queen-a1d7.borca.workers.dev/ — NOOIT een version-URL bookmarken.
 
 ## Belangrijkste paden
