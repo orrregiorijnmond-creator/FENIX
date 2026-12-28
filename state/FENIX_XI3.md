@@ -1,7 +1,7 @@
 # FENIX Xi3 — LEVEND DOCUMENT & WORKFLOW · B·ORCA
 > **Nieuwe chat? Lees dit EERSTE, dan MASTER_STATE.md, dan ROADMAP.**
 > Dit document is levend: elke afgeronde batch, deploy of build-aanpassing wordt hier bijgewerkt (§8 changelog).
-> Laatste update: 2026-12-26 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.128** (Xi3.128) · gebouwd: **v0.128** (Xi3.128) — QA-GATE PASS (120 ankers, 0 pageerrors, indicatoren 35/35) · F1+F2 live geverifieerd · lint-caps + tien-daagse-cijfer front-fix. Stampt: stamp_version.py --sync-docs; live-truth: MASTER_STATE §2 via qa_state.py --sync.
+> Laatste update: 2026-12-27 · cyclus: **FENIX Xi3** · live: **FENIX XI3 · v0.137** (Xi3.137) · gebouwd: **v0.137** (Xi3.137) — C-S4 sim-trade scoring live: px0/pc/pnl per arc, sim{ n,wins,loss,scratch,avg,tot } in /api/arcs + brain-snapshot; UI: paneel sim-rij, claim entry->sluit-badges, chip E%%, VRAAG sim-regel, eerlijke footer. Stampt: stamp_version.py --sync-docs; live-truth: MASTER_STATE §2 via qa_state.py --sync.
 
 ---
 
@@ -29,7 +29,7 @@ Elke chat heeft een eindig contextvenster. Daarom leeft alle state op disk, niet
 
 ## §2 · Live-status (checked 2026-12-23 via /api/health + losse fetch)
 - **Live: FENIX XI3 · v0.109 / Xi3.11** (versie d7ae97e4, 23-12: SHADOW-chip-toggle-reparatie — ontbrekende `</script>` uit v0.108-patch + qa_gate cache-race-recheck; live geverifieerd: 39 rijen, 0 errs) · daarvóór v0.108 / Xi3.10 (F10-kalibratie + paneel v2 + OG-meta) · QA-GATE PASS (indicators 35/35 · 0 browser-errs).
-  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.128" · marker ORCA-FLWEG-V128 · live draait v0.128 tot deploy.
+  Titel/masthead: "B·ORCA TERMINAL — FENIX XI3 · v0.137" · marker ORCA-FLWEG-V137 · live draait v0.137 tot deploy.
 - D1-bronnen: funding/klines/oi/depth alle ok (21-12). Let op: `cron-daily fail` in ingest-tail (bestaand issue, geen deploy-regressie).
 - Rollback-keten op disk: `_v0102/_v0103/_v0104/_v0105_worker.js` in 47CWouz (oudere in `_archive/fenix_20261222/`).
   Rollback naar v0.104: `python _deploy.py --rollback`.
